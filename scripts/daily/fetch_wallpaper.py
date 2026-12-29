@@ -215,7 +215,7 @@ def _wikimedia_potd_date_source(date_obj: datetime, dest_dir):
     file_title = None
     for item in images:
         if isinstance(item, str) and item.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
-            file_title = item
+            file_title = item if item.startswith("File:") else f"File:{item}"
             break
     if not file_title:
         return None
