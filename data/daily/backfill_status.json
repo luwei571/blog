@@ -1,0 +1,133 @@
+{
+  "updated_at": "2026-12-29T23:23:33+08:00",
+  "end_date": "2026-12-29",
+  "days": 7,
+  "results": {
+    "2026-12-22": {
+      "wallpaper": {
+        "status": "warning",
+        "message": "no wallpaper source available"
+      },
+      "today": {
+        "status": "ok",
+        "message": "8 events (zh)"
+      },
+      "releases": {
+        "status": "ok",
+        "message": "8 releases"
+      },
+      "markets": {
+        "status": "ok",
+        "message": "weather, fx, 2 crypto"
+      }
+    },
+    "2026-12-23": {
+      "wallpaper": {
+        "status": "warning",
+        "message": "no wallpaper source available"
+      },
+      "today": {
+        "status": "ok",
+        "message": "8 events (zh)"
+      },
+      "releases": {
+        "status": "ok",
+        "message": "1 releases"
+      },
+      "markets": {
+        "status": "ok",
+        "message": "weather, fx, 2 crypto"
+      }
+    },
+    "2026-12-24": {
+      "wallpaper": {
+        "status": "warning",
+        "message": "no wallpaper source available"
+      },
+      "today": {
+        "status": "ok",
+        "message": "8 events (zh)"
+      },
+      "releases": {
+        "status": "ok",
+        "message": "2 releases"
+      },
+      "markets": {
+        "status": "ok",
+        "message": "weather, fx, 2 crypto"
+      }
+    },
+    "2026-12-25": {
+      "wallpaper": {
+        "status": "warning",
+        "message": "no wallpaper source available"
+      },
+      "today": {
+        "status": "ok",
+        "message": "8 events (zh)"
+      },
+      "releases": {
+        "status": "skipped",
+        "message": "no releases on date"
+      },
+      "markets": {
+        "status": "ok",
+        "message": "weather, fx, 2 crypto"
+      }
+    },
+    "2026-12-26": {
+      "wallpaper": {
+        "status": "warning",
+        "message": "no wallpaper source available"
+      },
+      "today": {
+        "status": "ok",
+        "message": "8 events (zh)"
+      },
+      "releases": {
+        "status": "skipped",
+        "message": "no releases on date"
+      },
+      "markets": {
+        "status": "ok",
+        "message": "weather, fx, 2 crypto"
+      }
+    },
+    "2026-12-27": {
+      "wallpaper": {
+        "status": "warning",
+        "message": "no wallpaper source available"
+      },
+      "today": {
+        "status": "ok",
+        "message": "8 events (zh)"
+      },
+      "releases": {
+        "status": "ok",
+        "message": "1 releases"
+      },
+      "markets": {
+        "status": "ok",
+        "message": "weather, fx, 2 crypto"
+      }
+    },
+    "2026-12-28": {
+      "wallpaper": {
+        "status": "warning",
+        "message": "no wallpaper source available"
+      },
+      "today": {
+        "status": "ok",
+        "message": "8 events (zh)"
+      },
+      "releases": {
+        "status": "skipped",
+        "message": "no releases on date"
+      },
+      "markets": {
+        "status": "ok",
+        "message": "weather, fx, 2 crypto"
+      }
+    }
+  }
+}
