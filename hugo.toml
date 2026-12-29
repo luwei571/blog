@@ -1,0 +1,110 @@
+baseURL = 'https://blog.sceau.de/'
+languageCode = 'zh-cn'
+title = '看哪这人'
+theme = 'hugo-PaperMod'
+enableEmoji = true
+enableRobotsTXT = true
+hasCJKLanguage = true
+defaultContentLanguage = 'zh'
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+  section = ['HTML', 'RSS']
+  taxonomy = ['HTML', 'RSS']
+  term = ['HTML', 'RSS']
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    codeFences = true
+    guessSyntax = true
+    noClasses = false
+    lineNos = false
+    lineNumbersInTable = true
+
+[params]
+  env = 'production'
+  description = '记录技术、工具与日常思考的个人博客'
+  author = 'luwei571'
+  DateFormat = '2006-01-02'
+  defaultTheme = 'auto'
+  disableThemeToggle = false
+  ShowReadingTime = true
+  ShowShareButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowWordCount = true
+  ShowRssButtonInSectionTermList = true
+  ShowFullTextinRSS = true
+  UseHugoToc = true
+  hidemeta = false
+  hideSummary = false
+  showtoc = true
+  tocopen = false
+  comments = true
+  mainSections = ['posts']
+  # Cloudflare Web Analytics token for blog.sceau.de (public beacon site token, not an API token).
+  cloudflareAnalyticsToken = '977eebbbda1948158f22a3a50bfb730a'
+
+  [params.homeInfoParams]
+    Title = '你好，我是 看哪这人'
+    Content = '这里记录技术折腾、工具使用和一些日常思考。文章通过 Markdown 写作，GitHub Actions 自动构建并发布到 GitHub Pages。'
+
+  [[params.socialIcons]]
+    name = 'github'
+    url = 'https://github.com/luwei571'
+
+  [[params.socialIcons]]
+    name = 'rss'
+    url = 'index.xml'
+
+  [params.giscus]
+    repo = 'luwei571/blog'
+    repoId = 'R_kgDOWmSLNQ'
+    category = 'General'
+    categoryId = 'DIC_kwDOWmSLNc4DOqmF'
+    mapping = 'pathname'
+    strict = '0'
+    reactionsEnabled = '1'
+    emitMetadata = '0'
+    inputPosition = 'top'
+    theme = 'preferred_color_scheme'
+    lang = 'zh-CN'
+    loading = 'lazy'
+
+  [params.assets]
+    favicon = 'favicon.ico'
+    favicon16x16 = 'favicon-16x16.png'
+    favicon32x32 = 'favicon-32x32.png'
+
+[menu]
+  [[menu.main]]
+    identifier = 'posts'
+    name = '文章'
+    url = '/posts/'
+    weight = 10
+  [[menu.main]]
+    identifier = 'archives'
+    name = '归档'
+    url = '/archives/'
+    weight = 20
+  [[menu.main]]
+    identifier = 'tags'
+    name = '标签'
+    url = '/tags/'
+    weight = 30
+  [[menu.main]]
+    identifier = 'search'
+    name = '搜索'
+    url = '/search/'
+    weight = 40
+  [[menu.main]]
+    identifier = 'about'
+    name = '关于'
+    url = '/about/'
+    weight = 50
