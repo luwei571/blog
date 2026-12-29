@@ -17,7 +17,7 @@ from common import (
 )
 
 
-def _apod_source(date_obj: datetime, dest_dir, assets_rel: str):
+def _apod_source(date_obj: datetime, dest_dir):
     api_key = os.environ.get("NASA_API_KEY") or "DEMO_KEY"
     candidates = [
         date_obj.strftime("%Y-%m-%d"),
@@ -198,6 +198,75 @@ def _wikimedia_source(date_obj: datetime, dest_dir):
     }
 
 
+def _wikimedia_commons_source(date_obj: datetime, dest_dir):
+    """Fallback when the Wikimedia featured-feed endpoint is unavailable."""
+    query = urllib.parse.urlencode(
+        {
+            "action": "query",
+            "format": "json",
+            "generator": "categorymembers",
+            "gcmtitle": "Category:Featured pictures on Wikimedia Commons",
+            "gcmtype": "file",
+            "gcmsort": "timestamp",
+            "gcmdir": "desc",
+            "gcmlimit": "1",
+            "prop": "imageinfo",
+            "iiprop": "url|extmetadata",
+            "iiurlwidth": "1600",
+        }
+    )
+    commons = get_json("https://commons.wikimedia.org/w/api.php?" + query, timeout=30, retries=2)
+    page = first_dict_value((commons.get("query") or {}).get("pages") or {})
+    if not isinstance(page, dict):
+        return None
+    info = None
+    imageinfo = page.get("imageinfo")
+    if isinstance(imageinfo, list) and imageinfo:
+        info = imageinfo[0]
+    if not isinstance(info, dict):
+        return None
+
+    title = clean_text(page.get("title")).replace("File:", "")
+    image_url = info.get("thumburl") or info.get("url") or ""
+    link = info.get("descriptionurl") or ""
+    extmeta = info.get("extmetadata") or {}
+
+    def meta(key: str) -> str:
+        item = extmeta.get(key)
+        if isinstance(item, dict):
+            return clean_text(item.get("value"))
+        return ""
+
+    credit = meta("Artist") or meta("Credit") or "Wikimedia Commons 作者"
+    license_name = meta("LicenseShortName") or "见原页面"
+    license_url = meta("LicenseUrl")
+    description = clean_text(meta("ImageDescription"), 360)
+
+    image_path = ""
+    if image_url:
+        try:
+            image_path = download_image(
+                image_url,
+                dest_dir,
+                f"wikimedia-featured-{date_obj.strftime('%Y-%m-%d')}",
+                allowed_hosts=["upload.wikimedia.org", "commons.wikimedia.org"],
+                max_bytes=8 * 1024 * 1024,
+            )
+        except Exception as exc:  # noqa: BLE001
+            print(f"[wallpaper] Wikimedia fallback image skipped: {exc}")
+
+    license_text = license_name + (f" ({license_url})" if license_url else "")
+    return {
+        "name": "Wikimedia Commons 精选图片",
+        "title": title,
+        "image": image_path,
+        "credit": credit,
+        "license": license_text,
+        "link": link or "https://commons.wikimedia.org/wiki/Commons:Featured_pictures",
+        "description": description or "今日 Wikimedia POTD 接口暂不可用，回退到 Commons 最新精选图片。",
+    }
+
+
 def _bing_source():
     try:
         data = get_json(
@@ -233,7 +302,7 @@ def fetch(date_str: str, force: bool = False) -> tuple[str, str]:
     dest_dir = STATIC_DIR / assets_rel
 
     sources = []
-    for getter in (_wikimedia_source, _apod_source):
+    for getter in (_wikimedia_source, _wikimedia_commons_source, _apod_source):
         try:
             source = getter(date_obj, dest_dir)
             if source:
