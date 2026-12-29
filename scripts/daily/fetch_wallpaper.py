@@ -27,7 +27,7 @@ def _apod_source(date_obj: datetime, dest_dir):
     for d in candidates:
         url = f"https://api.nasa.gov/planetary/apod?api_key={urllib.parse.quote(api_key)}&date={d}&thumbs=true"
         try:
-            data = get_json(url, timeout=25, retries=2)
+            data = get_json(url, timeout=15, retries=1)
             break
         except Exception:
             continue
@@ -390,6 +390,9 @@ def fetch(date_str: str, force: bool = False, historical: bool = False) -> tuple
             source = getter(date_obj, dest_dir)
             if source:
                 sources.append(source)
+                if source.get("image"):
+                    # One actual historical image is enough; avoid waiting on slower backup APIs.
+                    break
         except Exception as exc:  # noqa: BLE001
             print(f"[wallpaper] {getter.__name__} failed: {exc}")
 
