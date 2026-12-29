@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-29T23:59:04+08:00",
+  "updated_at": "2026-12-30T00:01:25+08:00",
   "date": "2026-12-29",
   "video": {
     "name": "Wikimedia Commons Media of the Day",
     "title": "Erawan_Waterfall_by_Don_Ramey_Logan.webm",
     "file": "File:Erawan_Waterfall_by_Don_Ramey_Logan.webm",
     "page_url": "https://commons.wikimedia.org/wiki/File:Erawan_Waterfall_by_Don_Ramey_Logan.webm",
-    "video_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Erawan_Waterfall_by_Don_Ramey_Logan.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "video_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/70/Erawan_Waterfall_by_Don_Ramey_Logan.webm/Erawan_Waterfall_by_Don_Ramey_Logan.webm.480p.vp9.webm",
     "poster": "/daily/video/2026-12-29/poster-2026-12-29.jpg",
     "mime": "video/webm",
     "size_mb": 173.0,
