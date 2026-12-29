@@ -180,7 +180,7 @@ def _wikimedia_source(date_obj: datetime, dest_dir):
                 image_url,
                 dest_dir,
                 f"wikimedia-potd-{date_obj.strftime('%Y-%m-%d')}",
-                allowed_hosts=["upload.wikimedia.org", "commons.wikimedia.org"],
+                allowed_hosts=["upload.wikimedia.org", "thumb.wikimedia.org", "commons.wikimedia.org"],
                 max_bytes=8 * 1024 * 1024,
             )
         except Exception as exc:  # noqa: BLE001
@@ -249,7 +249,7 @@ def _wikimedia_commons_source(date_obj: datetime, dest_dir):
                 image_url,
                 dest_dir,
                 f"wikimedia-featured-{date_obj.strftime('%Y-%m-%d')}",
-                allowed_hosts=["upload.wikimedia.org", "commons.wikimedia.org"],
+                allowed_hosts=["upload.wikimedia.org", "thumb.wikimedia.org", "commons.wikimedia.org"],
                 max_bytes=8 * 1024 * 1024,
             )
         except Exception as exc:  # noqa: BLE001
