@@ -1,48 +1,54 @@
 {
-  "updated_at": "2026-12-29T23:33:12+08:00",
-  "end_date": "2026-12-29",
-  "days": 7,
+  "updated_at": "2026-12-29T23:59:04+08:00",
+  "end_date": "2026-12-30",
+  "days": 8,
   "results": {
     "2026-12-22": {
-      "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+      "video": {
+        "status": "skipped",
+        "message": "no video on this date (audio or missing)"
       }
     },
     "2026-12-23": {
-      "wallpaper": {
+      "video": {
         "status": "ok",
-        "message": "1 sources, 1 images"
+        "message": "1 video (video/webm)"
       }
     },
     "2026-12-24": {
-      "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+      "video": {
+        "status": "skipped",
+        "message": "not a video file (application/ogg)"
       }
     },
     "2026-12-25": {
-      "wallpaper": {
+      "video": {
         "status": "ok",
-        "message": "1 sources, 1 images"
+        "message": "1 video (video/webm)"
       }
     },
     "2026-12-26": {
-      "wallpaper": {
+      "video": {
         "status": "ok",
-        "message": "1 sources, 1 images"
+        "message": "1 video (video/webm)"
       }
     },
     "2026-12-27": {
-      "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+      "video": {
+        "status": "skipped",
+        "message": "no video on this date (audio or missing)"
       }
     },
     "2026-12-28": {
-      "wallpaper": {
+      "video": {
         "status": "ok",
-        "message": "1 sources, 1 images"
+        "message": "1 video (video/webm)"
+      }
+    },
+    "2026-12-29": {
+      "video": {
+        "status": "ok",
+        "message": "1 video (video/webm)"
       }
     }
   }
