@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 import urllib.parse
 
 from common import (
@@ -120,6 +121,7 @@ def fetch(date_str: str, force: bool = False, historical: bool = False) -> tuple
         print(f"[video] derivative lookup skipped: {exc}")
 
     title = clean_text(file_title).replace("File:", "")
+    title = re.sub(r"\.(webm|ogv|mp4|mov|m4v)$", "", title, flags=re.I).replace("_", " ").strip()
     page_url = info.get("descriptionurl") or "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(file_title.replace(" ", "_"))
     extmeta = info.get("extmetadata") or {}
 
