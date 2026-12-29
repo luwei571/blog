@@ -74,6 +74,51 @@ def fetch(date_str: str, force: bool = False, historical: bool = False) -> tuple
     if not video_url:
         return "warning", "video URL unavailable"
 
+    # Prefer a mid-resolution transcoded derivative over the often huge original file.
+    try:
+        vquery = urllib.parse.urlencode(
+            {
+                "action": "query",
+                "format": "json",
+                "prop": "videoinfo",
+                "viprop": "url|mime|size|derivatives",
+                "titles": file_title,
+            }
+        )
+        vdata = get_json("https://commons.wikimedia.org/w/api.php?" + vquery, timeout=30, retries=1)
+        vpage = first_dict_value((vdata.get("query") or {}).get("pages") or {})
+        vinfo = None
+        if isinstance(vpage, dict):
+            videoinfo = vpage.get("videoinfo")
+            if isinstance(videoinfo, list) and videoinfo:
+                vinfo = videoinfo[0]
+        derivatives = vinfo.get("derivatives") if isinstance(vinfo, dict) else None
+        choices = []
+        for item in derivatives or []:
+            if not isinstance(item, dict):
+                continue
+            src = str(item.get("src") or item.get("url") or "")
+            typ = str(item.get("type") or "")
+            if not src or not typ.lower().startswith("video/"):
+                continue
+            if ".m3u8" in src.lower() or "mpegurl" in typ.lower():
+                continue
+            try:
+                height = int(item.get("height") or 0)
+            except (TypeError, ValueError):
+                height = 0
+            choices.append((height, typ.split(";")[0].strip().lower(), src))
+        if choices:
+            # Highest resolution at or below 720p; fall back to the lowest available derivative.
+            under = [c for c in choices if 0 < c[0] <= 720]
+            if under:
+                picked = max(under, key=lambda c: c[0])
+            else:
+                picked = min(choices, key=lambda c: c[0] or 99999)
+            _, mime, video_url = picked
+    except Exception as exc:  # noqa: BLE001
+        print(f"[video] derivative lookup skipped: {exc}")
+
     title = clean_text(file_title).replace("File:", "")
     page_url = info.get("descriptionurl") or "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(file_title.replace(" ", "_"))
     extmeta = info.get("extmetadata") or {}
