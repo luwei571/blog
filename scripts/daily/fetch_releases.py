@@ -106,7 +106,69 @@ def _normalize_release(item: dict, cfg: dict, include_prerelease: bool):
     }
 
 
-def fetch(date_str: str, force: bool = False) -> tuple[str, str]:
+_HISTORY_RAW: dict[str, list] = {}
+
+
+def _fetch_historical(date_str: str, repos: list, token: str | None) -> tuple[str, str]:
+    """Build a past date's release digest from each repo's recent release history."""
+    items = []
+    errors = []
+    for cfg in repos:
+        repo = cfg.get("repo", "").strip()
+        if not repo:
+            continue
+        if repo not in _HISTORY_RAW:
+            try:
+                raw, _ = _api_releases(repo, None, token)
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"{repo}: api failed ({exc})")
+                try:
+                    raw = _atom_releases(repo)
+                except Exception as atom_exc:  # noqa: BLE001
+                    errors.append(f"{repo}: atom failed ({atom_exc})")
+                    raw = []
+            _HISTORY_RAW[repo] = raw or []
+        include_prerelease = bool(cfg.get("include_prerelease", False))
+        for raw_item in _HISTORY_RAW[repo]:
+            rel = _normalize_release(raw_item, cfg, include_prerelease)
+            if rel and rel.get("published_at") == date_str:
+                items.append(rel)
+
+    if not items:
+        msg = "no releases on date"
+        if errors:
+            msg += f"; {len(errors)} repo(s) failed"
+        return "skipped", msg
+
+    deduped = {}
+    for item in items:
+        deduped[(item["repo"], item["id"])] = item
+    items = sorted(
+        deduped.values(),
+        key=lambda item: (item.get("published_at") or "", item.get("repo") or ""),
+        reverse=True,
+    )
+    front_matter = {
+        "title": f"开源项目更新追踪 · {date_str}",
+        "date": f"{date_str}T08:05:00+08:00",
+        "type": "releases",
+        "categories": ["开源项目更新追踪"],
+        "tags": ["开源项目", "GitHub Releases"],
+        "description": f"当天发现 {len(items)} 条开源项目发布更新。",
+        "searchHidden": True,
+        "baseline": False,
+        "historical": True,
+        "items": items,
+    }
+    post_path = CONTENT_DIR / "daily" / "releases" / f"{date_str}.md"
+    write_front_matter(post_path, front_matter)
+    msg = f"{len(items)} releases"
+    if errors:
+        msg += f", {len(errors)} repo(s) failed"
+    return "ok", msg
+
+
+def fetch(date_str: str, force: bool = False, historical: bool = False) -> tuple[str, str]:
     post_path = CONTENT_DIR / "daily" / "releases" / f"{date_str}.md"
     if post_path.exists() and not force:
         return "skipped", f"already exists: {post_path.name}"
@@ -116,13 +178,16 @@ def fetch(date_str: str, force: bool = False) -> tuple[str, str]:
     if not repos:
         return "warning", "no repositories configured"
 
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if historical:
+        return _fetch_historical(date_str, repos, token)
+
     state_path = DATA_DIR / "daily" / "state" / "releases.json"
     state = load_json(state_path, {}) or {}
     state_repos = state.setdefault("repos", {})
     baseline_run = not state_repos
 
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    new_items: list[dict] = []
+    new_items: list[dict] = []  # populated below from API/Atom
     latest_map: dict[str, dict] = {}
     errors: list[str] = []
 

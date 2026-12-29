@@ -66,6 +66,7 @@ hugo server -D
 - `config/daily/markets.json`：天气城市、汇率目标与加密货币配置。
 - `content/daily/`、`data/daily/`、`static/daily/`：生成的文章、状态与壁纸图片。
 - `.github/workflows/hugo.yml`：每天 UTC 00:00（北京时间 08:00）自动抓取、提交、构建并部署；也支持手动触发并传入 `date`、`only`、`force` 参数补跑。
+- 历史回填：`python3 scripts/daily/backfill.py --days 7`（或在 Actions 手动触发时填写 `backfill` 天数）。历史行情使用 Open-Meteo Archive、Frankfurter 历史日期、CoinGecko 历史价格；历史版本更新按 GitHub Releases 的发布日期归档。
 - 注意：`content/daily/` 与 `data/daily/state/` 由脚本维护，不建议手工编辑；每日文章不进入搜索索引。
 
 ## 配置说明

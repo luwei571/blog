@@ -41,7 +41,7 @@ def _year_label(year) -> str:
     return f"{y} 年"
 
 
-def fetch(date_str: str, force: bool = False) -> tuple[str, str]:
+def fetch(date_str: str, force: bool = False, historical: bool = False) -> tuple[str, str]:
     post_path = CONTENT_DIR / "daily" / "today" / f"{date_str}.md"
     if post_path.exists() and not force:
         return "skipped", f"already exists: {post_path.name}"

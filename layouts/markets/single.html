@@ -12,13 +12,18 @@
   {{- with .Params.weather }}
   <section class="daily-panel">
     <h2>天气 · {{ .city }}</h2>
-    <p class="daily-muted">观测时间：{{ .updated_at }}</p>
+    <p class="daily-muted">{{ if .historical }}历史日期：{{ else }}观测时间：{{ end }}{{ .updated_at }}</p>
     <div class="weather-now">
       <div class="weather-icon">{{ .icon }}</div>
       <div>
         <div class="weather-temp">{{ .temperature }}°C</div>
+        {{- if .historical }}
+        <div class="weather-desc">{{ .description }} · 最低 {{ .tmin }}°C / 最高 {{ .tmax }}°C</div>
+        <div class="daily-muted">日平均气温 · 风速 {{ .wind_speed }} km/h · 降水量 {{ .precip }} mm</div>
+        {{- else }}
         <div class="weather-desc">{{ .description }} · 体感 {{ .apparent_temperature }}°C</div>
         <div class="daily-muted">湿度 {{ .humidity }}% · 风速 {{ .wind_speed }} km/h</div>
+        {{- end }}
       </div>
     </div>
     {{- with .aqi }}

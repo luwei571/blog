@@ -25,6 +25,10 @@ on:
         required: false
         type: boolean
         default: false
+      backfill:
+        description: "Backfill N days before date (leave empty for normal run)"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -56,9 +60,14 @@ jobs:
           DAILY_DATE: ${{ github.event.inputs.date }}
           DAILY_ONLY: ${{ github.event.inputs.only }}
           DAILY_FORCE: ${{ github.event.inputs.force }}
+          DAILY_BACKFILL_DAYS: ${{ github.event.inputs.backfill }}
         run: |
           python3 -m pip install --quiet --break-system-packages pyyaml
-          python3 scripts/daily/run_all.py
+          if [ -n "$DAILY_BACKFILL_DAYS" ]; then
+            python3 scripts/daily/backfill.py
+          else
+            python3 scripts/daily/run_all.py
+          fi
 
       - name: Commit daily content
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.payload == '')

@@ -198,6 +198,89 @@ def _wikimedia_source(date_obj: datetime, dest_dir):
     }
 
 
+def _wikimedia_potd_date_source(date_obj: datetime, dest_dir):
+    """Resolve Commons Picture of the Day for a specific date via Template:Potd."""
+    key = date_obj.strftime("%Y-%m-%d")
+    query = urllib.parse.urlencode(
+        {
+            "action": "parse",
+            "format": "json",
+            "page": f"Template:Potd/{key}",
+            "prop": "images",
+        }
+    )
+    parsed = get_json("https://commons.wikimedia.org/w/api.php?" + query, timeout=30, retries=1)
+    page = parsed.get("parse") if isinstance(parsed, dict) else None
+    images = (page or {}).get("images") or []
+    file_title = None
+    for item in images:
+        if isinstance(item, str) and item.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+            file_title = item
+            break
+    if not file_title:
+        return None
+
+    info_query = urllib.parse.urlencode(
+        {
+            "action": "query",
+            "format": "json",
+            "prop": "imageinfo",
+            "iiprop": "url|extmetadata",
+            "iiurlwidth": "1600",
+            "titles": file_title,
+        }
+    )
+    commons = get_json("https://commons.wikimedia.org/w/api.php?" + info_query, timeout=30, retries=1)
+    info_page = first_dict_value((commons.get("query") or {}).get("pages") or {})
+    info = None
+    if isinstance(info_page, dict):
+        imageinfo = info_page.get("imageinfo")
+        if isinstance(imageinfo, list) and imageinfo:
+            info = imageinfo[0]
+    if not isinstance(info, dict):
+        return None
+
+    title = clean_text(file_title).replace("File:", "")
+    image_url = info.get("thumburl") or info.get("url") or ""
+    link = info.get("descriptionurl") or "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(title)
+    extmeta = info.get("extmetadata") or {}
+
+    def meta(name: str) -> str:
+        item = extmeta.get(name)
+        if isinstance(item, dict):
+            return clean_text(item.get("value"))
+        return ""
+
+    credit = meta("Artist") or meta("Credit") or "Wikimedia Commons 作者"
+    license_name = meta("LicenseShortName") or "见原页面"
+    license_url = meta("LicenseUrl")
+    description = clean_text(meta("ImageDescription"), 360)
+
+    image_path = ""
+    if image_url:
+        try:
+            image_path = download_image(
+                image_url,
+                dest_dir,
+                f"wikimedia-potd-{key}",
+                allowed_hosts=["upload.wikimedia.org", "thumb.wikimedia.org", "commons.wikimedia.org"],
+                max_bytes=8 * 1024 * 1024,
+            )
+        except Exception as exc:  # noqa: BLE001
+            print(f"[wallpaper] Wikimedia POTD image skipped: {exc}")
+
+    license_text = license_name + (f" ({license_url})" if license_url else "")
+    return {
+        "name": "Wikimedia POTD",
+        "title": title,
+        "image": image_path,
+        "credit": credit,
+        "license": license_text,
+        "link": link,
+        "description": description,
+    }
+
+
 def _wikimedia_commons_source(date_obj: datetime, dest_dir):
     """Fallback when the Wikimedia featured-feed endpoint is unavailable."""
     query = urllib.parse.urlencode(
@@ -292,7 +375,7 @@ def _bing_source():
         return None
 
 
-def fetch(date_str: str, force: bool = False) -> tuple[str, str]:
+def fetch(date_str: str, force: bool = False, historical: bool = False) -> tuple[str, str]:
     post_path = CONTENT_DIR / "daily" / "wallpaper" / f"{date_str}.md"
     if post_path.exists() and not force:
         return "skipped", f"already exists: {post_path.name}"
@@ -302,7 +385,7 @@ def fetch(date_str: str, force: bool = False) -> tuple[str, str]:
     dest_dir = STATIC_DIR / assets_rel
 
     sources = []
-    for getter in (_wikimedia_source, _wikimedia_commons_source, _apod_source):
+    for getter in (_wikimedia_source, _wikimedia_potd_date_source, _apod_source):
         try:
             source = getter(date_obj, dest_dir)
             if source:
@@ -310,8 +393,17 @@ def fetch(date_str: str, force: bool = False) -> tuple[str, str]:
         except Exception as exc:  # noqa: BLE001
             print(f"[wallpaper] {getter.__name__} failed: {exc}")
 
+    # The generic Commons fallback is only appropriate for today's page, not historical backfill.
+    if not historical and not any(s.get("image") for s in sources):
+        try:
+            source = _wikimedia_commons_source(date_obj, dest_dir)
+            if source:
+                sources.append(source)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[wallpaper] _wikimedia_commons_source failed: {exc}")
+
     bing = _bing_source()
-    if bing:
+    if bing and not historical:
         # Keep Bing as a link-only source to avoid redistributing copyrighted images.
         sources.append(bing)
 
