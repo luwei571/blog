@@ -1,0 +1,22 @@
+{
+  "updated_at": "2026-12-29T22:45:50+08:00",
+  "date": "2026-12-29",
+  "modules": {
+    "wallpaper": {
+      "status": "ok",
+      "message": "1 sources, 0 images"
+    },
+    "today": {
+      "status": "ok",
+      "message": "8 events (zh)"
+    },
+    "releases": {
+      "status": "ok",
+      "message": "13 releases"
+    },
+    "markets": {
+      "status": "ok",
+      "message": "weather, fx, 2 crypto"
+    }
+  }
+}

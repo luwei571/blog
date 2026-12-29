@@ -1,0 +1,310 @@
+{
+  "repos": {
+    "gohugoio/hugo": {
+      "initialized": true,
+      "seen_ids": [
+        "gohugoio/hugo@v0.171.1",
+        "gohugoio/hugo@v0.171.2",
+        "gohugoio/hugo@v0.172.0",
+        "gohugoio/hugo@v0.172.1",
+        "gohugoio/hugo@v0.172.2",
+        "gohugoio/hugo@v0.172.3",
+        "gohugoio/hugo@v0.172.4",
+        "gohugoio/hugo@v0.173.0",
+        "gohugoio/hugo@v0.173.1",
+        "gohugoio/hugo@v0.173.2"
+      ],
+      "etag": "\"30c3303781bcc15ff16d8e3dcf9bb78cff407c4e85db45624901c51a91c9ab84\"",
+      "latest": {
+        "repo": "gohugoio/hugo",
+        "name": "Hugo",
+        "category": "博客",
+        "tag": "v0.173.2",
+        "published_at": "2026-12-27",
+        "url": "https://github.com/gohugoio/hugo/releases/tag/v0.173.2"
+      }
+    },
+    "adityatelange/hugo-PaperMod": {
+      "initialized": true,
+      "seen_ids": [
+        "adityatelange/hugo-PaperMod@v1.0",
+        "adityatelange/hugo-PaperMod@v2.0",
+        "adityatelange/hugo-PaperMod@v3.0",
+        "adityatelange/hugo-PaperMod@v4.0",
+        "adityatelange/hugo-PaperMod@v5.0",
+        "adityatelange/hugo-PaperMod@v6.0",
+        "adityatelange/hugo-PaperMod@v7.0",
+        "adityatelange/hugo-PaperMod@v8.0"
+      ],
+      "etag": "\"b01a478f85ee2a90ecaa657fa8b9913e713e2b1a22b6496c3cd8e047553984fa\"",
+      "latest": {
+        "repo": "adityatelange/hugo-PaperMod",
+        "name": "PaperMod",
+        "category": "博客",
+        "tag": "v8.0",
+        "published_at": "2024-11-03",
+        "url": "https://github.com/adityatelange/hugo-PaperMod/releases/tag/v8.0"
+      }
+    },
+    "DIYgod/RSSHub": {
+      "initialized": true,
+      "seen_ids": [
+        "DIYgod/RSSHub@v2026.12.28-9032.gb70848c",
+        "DIYgod/RSSHub@v2026.12.29-9033.gfa89a16",
+        "DIYgod/RSSHub@v2026.12.29-9034.gf8ab827",
+        "DIYgod/RSSHub@v2026.12.29-9035.g834b0b3",
+        "DIYgod/RSSHub@v2026.12.29-9036.g8f80ef0",
+        "DIYgod/RSSHub@v2026.12.29-9037.gcf89eda",
+        "DIYgod/RSSHub@v2026.12.29-9038.g0021df0",
+        "DIYgod/RSSHub@v2026.12.29-9039.g13ddd08",
+        "DIYgod/RSSHub@v2026.12.29-9040.ga965ca0",
+        "DIYgod/RSSHub@v2026.12.29-9041.gec3174f"
+      ],
+      "etag": "\"a119e747e8a85c21eec42a7848682e549174d571c0ecc2d963b6b5253f94087f\"",
+      "latest": {
+        "repo": "DIYgod/RSSHub",
+        "name": "RSSHub",
+        "category": "RSS",
+        "tag": "v2026.12.29-9041.gec3174f",
+        "published_at": "2026-12-29",
+        "url": "https://github.com/DIYgod/RSSHub/releases/tag/v2026.12.29-9041.gec3174f"
+      }
+    },
+    "cloudflare/workers-sdk": {
+      "initialized": true,
+      "seen_ids": [
+        "cloudflare/workers-sdk@@cloudflare/autoconfig@0.23.0",
+        "cloudflare/workers-sdk@@cloudflare/deploy-helpers@0.38.1",
+        "cloudflare/workers-sdk@@cloudflare/devprod-status-bot@1.5.2",
+        "cloudflare/workers-sdk@@cloudflare/remote-bindings@0.0.86",
+        "cloudflare/workers-sdk@@cloudflare/vite-plugin@1.72.4",
+        "cloudflare/workers-sdk@@cloudflare/vite-plugin@2.2.3",
+        "cloudflare/workers-sdk@create-cloudflare@3.0.0",
+        "cloudflare/workers-sdk@wrangler@4.176.1",
+        "cloudflare/workers-sdk@wrangler@4.176.2",
+        "cloudflare/workers-sdk@wrangler@4.177.0"
+      ],
+      "etag": "\"39ca358cb6aa329a34c4993d33c1974e45f543edfcd6ce6c03e99d6647a47aba\"",
+      "latest": {
+        "repo": "cloudflare/workers-sdk",
+        "name": "Cloudflare Workers SDK",
+        "category": "Cloudflare",
+        "tag": "@cloudflare/vite-plugin@1.72.4",
+        "published_at": "2026-12-23",
+        "url": "https://github.com/cloudflare/workers-sdk/releases/tag/%40cloudflare/vite-plugin%401.72.4"
+      }
+    },
+    "cloudflare/wrangler-action": {
+      "initialized": true,
+      "seen_ids": [
+        "cloudflare/wrangler-action@v3.13.0",
+        "cloudflare/wrangler-action@v3.13.1",
+        "cloudflare/wrangler-action@v3.14.0",
+        "cloudflare/wrangler-action@v3.14.1",
+        "cloudflare/wrangler-action@v3.15.0",
+        "cloudflare/wrangler-action@v4.0.0",
+        "cloudflare/wrangler-action@v4.1.0",
+        "cloudflare/wrangler-action@v4.1.1",
+        "cloudflare/wrangler-action@v4.1.2",
+        "cloudflare/wrangler-action@v4.1.3"
+      ],
+      "etag": "\"c162c779fc703da6deecae4f447e85d8925e8de989ea376def15632727519aec\"",
+      "latest": {
+        "repo": "cloudflare/wrangler-action",
+        "name": "Wrangler Action",
+        "category": "Cloudflare",
+        "tag": "v4.1.3",
+        "published_at": "2026-09-24",
+        "url": "https://github.com/cloudflare/wrangler-action/releases/tag/v4.1.3"
+      }
+    },
+    "actions/checkout": {
+      "initialized": true,
+      "seen_ids": [
+        "actions/checkout@v2.8.0",
+        "actions/checkout@v3.7.0",
+        "actions/checkout@v4.4.0",
+        "actions/checkout@v5.1.0",
+        "actions/checkout@v6.0.1",
+        "actions/checkout@v6.0.2",
+        "actions/checkout@v6.0.3",
+        "actions/checkout@v6.1.0",
+        "actions/checkout@v7.0.0",
+        "actions/checkout@v7.0.1"
+      ],
+      "etag": "\"ccaddaa5e0d3d175c8b1bddd6e13cf34ad41c114d38665256b68627824ae4885\"",
+      "latest": {
+        "repo": "actions/checkout",
+        "name": "actions/checkout",
+        "category": "GitHub Actions",
+        "tag": "v7.0.1",
+        "published_at": "2026-07-20",
+        "url": "https://github.com/actions/checkout/releases/tag/v7.0.1"
+      }
+    },
+    "actions/configure-pages": {
+      "initialized": true,
+      "seen_ids": [
+        "actions/configure-pages@v3.0.1",
+        "actions/configure-pages@v3.0.2",
+        "actions/configure-pages@v3.0.3",
+        "actions/configure-pages@v3.0.4",
+        "actions/configure-pages@v3.0.5",
+        "actions/configure-pages@v3.0.6",
+        "actions/configure-pages@v3.0.7",
+        "actions/configure-pages@v4.0.0",
+        "actions/configure-pages@v5.0.0",
+        "actions/configure-pages@v6.0.0"
+      ],
+      "etag": "\"1c7cd928d0342f9675a4282525729c7b9c7ccaee2abf4c1222b31ec59ba3e34d\"",
+      "latest": {
+        "repo": "actions/configure-pages",
+        "name": "actions/configure-pages",
+        "category": "GitHub Actions",
+        "tag": "v6.0.0",
+        "published_at": "2026-03-25",
+        "url": "https://github.com/actions/configure-pages/releases/tag/v6.0.0"
+      }
+    },
+    "actions/upload-pages-artifact": {
+      "initialized": true,
+      "seen_ids": [
+        "actions/upload-pages-artifact@v1.0.10",
+        "actions/upload-pages-artifact@v1.0.7",
+        "actions/upload-pages-artifact@v1.0.8",
+        "actions/upload-pages-artifact@v1.0.9",
+        "actions/upload-pages-artifact@v2.0.0",
+        "actions/upload-pages-artifact@v3.0.0",
+        "actions/upload-pages-artifact@v3.0.1",
+        "actions/upload-pages-artifact@v4.0.0",
+        "actions/upload-pages-artifact@v5.0.0",
+        "actions/upload-pages-artifact@v5.0.1"
+      ],
+      "etag": "\"f7cb35fff4a3aa0b751ba96ea24717255e8552e25e3e83ac8db5cf72d5f9ca12\"",
+      "latest": {
+        "repo": "actions/upload-pages-artifact",
+        "name": "actions/upload-pages-artifact",
+        "category": "GitHub Actions",
+        "tag": "v5.0.1",
+        "published_at": "2026-12-17",
+        "url": "https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.1"
+      }
+    },
+    "actions/deploy-pages": {
+      "initialized": true,
+      "seen_ids": [
+        "actions/deploy-pages@v3.0.1",
+        "actions/deploy-pages@v3.0.2-node.24",
+        "actions/deploy-pages@v4.0.0",
+        "actions/deploy-pages@v4.0.1",
+        "actions/deploy-pages@v4.0.2",
+        "actions/deploy-pages@v4.0.3",
+        "actions/deploy-pages@v4.0.4",
+        "actions/deploy-pages@v4.0.5",
+        "actions/deploy-pages@v5.0.0",
+        "actions/deploy-pages@v5.0.1"
+      ],
+      "etag": "\"f929964a7ed35c74fa7979d1c16e00ce5e58e8dd80bd6220801de8a9acfd84ad\"",
+      "latest": {
+        "repo": "actions/deploy-pages",
+        "name": "actions/deploy-pages",
+        "category": "GitHub Actions",
+        "tag": "v5.0.1",
+        "published_at": "2026-09-01",
+        "url": "https://github.com/actions/deploy-pages/releases/tag/v5.0.1"
+      }
+    },
+    "immich-app/immich": {
+      "initialized": true,
+      "seen_ids": [
+        "immich-app/immich@v3.4.0",
+        "immich-app/immich@v3.4.1",
+        "immich-app/immich@v3.4.2",
+        "immich-app/immich@v3.4.3",
+        "immich-app/immich@v4.0.0",
+        "immich-app/immich@v4.0.1"
+      ],
+      "etag": "\"9ef7d9d44abe4950347ff1aa3df9f29dfeab2d4292809c972678f006bd1860d4\"",
+      "latest": {
+        "repo": "immich-app/immich",
+        "name": "Immich",
+        "category": "自托管",
+        "tag": "v4.0.1",
+        "published_at": "2026-12-21",
+        "url": "https://github.com/immich-app/immich/releases/tag/v4.0.1"
+      }
+    },
+    "Stirling-Tools/Stirling-PDF": {
+      "initialized": true,
+      "seen_ids": [
+        "Stirling-Tools/Stirling-PDF@v3.2.0",
+        "Stirling-Tools/Stirling-PDF@v3.2.1",
+        "Stirling-Tools/Stirling-PDF@v3.2.2",
+        "Stirling-Tools/Stirling-PDF@v3.3.0",
+        "Stirling-Tools/Stirling-PDF@v3.4.0",
+        "Stirling-Tools/Stirling-PDF@v3.5.0",
+        "Stirling-Tools/Stirling-PDF@v3.6.0",
+        "Stirling-Tools/Stirling-PDF@v3.6.1",
+        "Stirling-Tools/Stirling-PDF@v3.6.2",
+        "Stirling-Tools/Stirling-PDF@v3.6.3"
+      ],
+      "etag": "\"d468ec3cf4c2bbd167acfeea830f07a6be4287927f6fd832f34a446c2c95ad39\"",
+      "latest": {
+        "repo": "Stirling-Tools/Stirling-PDF",
+        "name": "Stirling-PDF",
+        "category": "自托管",
+        "tag": "v3.6.3",
+        "published_at": "2026-12-24",
+        "url": "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v3.6.3"
+      }
+    },
+    "rustdesk/rustdesk": {
+      "initialized": true,
+      "seen_ids": [
+        "rustdesk/rustdesk@1.4.6",
+        "rustdesk/rustdesk@1.4.7",
+        "rustdesk/rustdesk@1.4.8",
+        "rustdesk/rustdesk@1.4.9",
+        "rustdesk/rustdesk@1.5.0",
+        "rustdesk/rustdesk@1.5.1",
+        "rustdesk/rustdesk@1.5.3",
+        "rustdesk/rustdesk@1.5.4",
+        "rustdesk/rustdesk@1.5.5"
+      ],
+      "etag": "\"3ee2322f3f3e1a61ce7d27b18aabc87765ee65dbcc2b70d02ebc5a9caca82e30\"",
+      "latest": {
+        "repo": "rustdesk/rustdesk",
+        "name": "RustDesk",
+        "category": "远程访问",
+        "tag": "1.5.5",
+        "published_at": "2026-12-08",
+        "url": "https://github.com/rustdesk/rustdesk/releases/tag/1.5.5"
+      }
+    },
+    "tailscale/tailscale": {
+      "initialized": true,
+      "seen_ids": [
+        "tailscale/tailscale@v1.104.2",
+        "tailscale/tailscale@v1.104.4",
+        "tailscale/tailscale@v1.104.5",
+        "tailscale/tailscale@v1.104.6",
+        "tailscale/tailscale@v1.104.7",
+        "tailscale/tailscale@v1.106.3",
+        "tailscale/tailscale@v1.106.4",
+        "tailscale/tailscale@v1.106.5",
+        "tailscale/tailscale@v1.106.6",
+        "tailscale/tailscale@v1.106.7"
+      ],
+      "etag": "\"3905d1263160ca716d78cb06d7222aff20e5ec175e9e11667a54348445b6458d\"",
+      "latest": {
+        "repo": "tailscale/tailscale",
+        "name": "Tailscale",
+        "category": "远程访问",
+        "tag": "v1.106.7",
+        "published_at": "2026-12-16",
+        "url": "https://github.com/tailscale/tailscale/releases/tag/v1.106.7"
+      }
+    }
+  },
+  "checked_at": "2026-12-29T22:46:28+08:00"
+}
