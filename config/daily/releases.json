@@ -1,0 +1,17 @@
+{
+  "repos": [
+    {"repo": "gohugoio/hugo", "name": "Hugo", "category": "博客"},
+    {"repo": "adityatelange/hugo-PaperMod", "name": "PaperMod", "category": "博客"},
+    {"repo": "DIYgod/RSSHub", "name": "RSSHub", "category": "RSS"},
+    {"repo": "cloudflare/workers-sdk", "name": "Cloudflare Workers SDK", "category": "Cloudflare"},
+    {"repo": "cloudflare/wrangler-action", "name": "Wrangler Action", "category": "Cloudflare"},
+    {"repo": "actions/checkout", "name": "actions/checkout", "category": "GitHub Actions"},
+    {"repo": "actions/configure-pages", "name": "actions/configure-pages", "category": "GitHub Actions"},
+    {"repo": "actions/upload-pages-artifact", "name": "actions/upload-pages-artifact", "category": "GitHub Actions"},
+    {"repo": "actions/deploy-pages", "name": "actions/deploy-pages", "category": "GitHub Actions"},
+    {"repo": "immich-app/immich", "name": "Immich", "category": "自托管"},
+    {"repo": "Stirling-Tools/Stirling-PDF", "name": "Stirling-PDF", "category": "自托管"},
+    {"repo": "rustdesk/rustdesk", "name": "RustDesk", "category": "远程访问"},
+    {"repo": "tailscale/tailscale", "name": "Tailscale", "category": "远程访问"}
+  ]
+}

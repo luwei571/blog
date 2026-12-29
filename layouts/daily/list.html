@@ -1,0 +1,36 @@
+{{- define "main" }}
+<div class="daily-shell">
+  <header class="page-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <div class="post-description">{{ . }}</div>
+    {{- end }}
+  </header>
+
+  {{- partial "daily/section-nav.html" . }}
+
+  {{- with .Content }}
+  <div class="post-content">{{ . }}</div>
+  {{- end }}
+
+  <div class="daily-hub-grid">
+    {{- range .Sections }}
+    <article class="daily-hub-card">
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{- with .Description }}<p>{{ . }}</p>{{ end }}
+      <p class="daily-muted">共 {{ len .RegularPages }} 篇更新</p>
+      {{- with .RegularPages }}
+        {{- with index . 0 }}
+        <p class="daily-latest"><a href="{{ .RelPermalink }}">最新：{{ .Title }}</a></p>
+        {{- end }}
+      {{- end }}
+    </article>
+    {{- end }}
+  </div>
+
+  {{- with site.Data.daily.status }}
+  <p class="daily-muted">最近抓取时间：{{ .updated_at }}</p>
+  {{- end }}
+</div>
+{{- end }}

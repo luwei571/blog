@@ -1,0 +1,78 @@
+{{- define "main" }}
+<article class="post-single daily-single">
+  <header class="post-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+    <div class="post-meta"><span>{{ .Date.Format "2006-01-02" }}</span></div>
+  </header>
+
+  {{- partial "daily/section-nav.html" . }}
+
+  {{- with .Params.weather }}
+  <section class="daily-panel">
+    <h2>天气 · {{ .city }}</h2>
+    <p class="daily-muted">观测时间：{{ .updated_at }}</p>
+    <div class="weather-now">
+      <div class="weather-icon">{{ .icon }}</div>
+      <div>
+        <div class="weather-temp">{{ .temperature }}°C</div>
+        <div class="weather-desc">{{ .description }} · 体感 {{ .apparent_temperature }}°C</div>
+        <div class="daily-muted">湿度 {{ .humidity }}% · 风速 {{ .wind_speed }} km/h</div>
+      </div>
+    </div>
+    {{- with .aqi }}
+    <p class="weather-aqi">空气质量：{{ .text }}（US AQI {{ .us_aqi }} · PM2.5 {{ .pm2_5 }} · PM10 {{ .pm10 }}）</p>
+    {{- end }}
+    {{- with .forecast }}
+    <div class="weather-forecast">
+      {{- range . }}
+      <div class="forecast-day">
+        <div class="daily-muted">{{ .date }}</div>
+        <div class="forecast-icon">{{ .icon }}</div>
+        <div class="forecast-desc">{{ .description }}</div>
+        <div class="daily-muted">{{ .tmin }} ~ {{ .tmax }}°C</div>
+        <div class="daily-muted">降水 {{ .precip }}%</div>
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- with .Params.fx }}
+  <section class="daily-panel">
+    <h2>汇率 · 基准 {{ .base }}（{{ .base_name }}）</h2>
+    <p class="daily-muted">参考日期：{{ .date }}</p>
+    <div class="fx-grid">
+      {{- range .rates }}
+      <div class="fx-card">
+        <div class="daily-muted">{{ .pair }} · {{ .name }}</div>
+        <div class="fx-rate">1 CNY = {{ .rate }} {{ .target }}</div>
+        <div class="daily-muted">{{ .inverse }}</div>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with .Params.crypto }}
+  <section class="daily-panel">
+    <h2>加密货币行情</h2>
+    <div class="crypto-grid">
+      {{- range . }}
+      <div class="crypto-card">
+        <div class="daily-muted">{{ .symbol }} · {{ .name }}</div>
+        <div class="crypto-price">¥{{ .price_cny }}</div>
+        <div class="daily-muted">${{ .price_usd }}</div>
+        <div class="crypto-change {{ if .up }}up{{ else }}down{{ end }}">24h {{ .change_24h }}</div>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  <p class="daily-muted">生成时间：{{ .Params.generated_at }}</p>
+  {{- with .Params.disclaimer }}<p class="daily-source-note">{{ . }}</p>{{ end }}
+</article>
+{{- end }}

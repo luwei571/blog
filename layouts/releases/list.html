@@ -1,0 +1,42 @@
+{{- define "main" }}
+<div class="daily-shell">
+  <header class="page-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}{{ with .OutputFormats.Get "rss" }} <a href="{{ .RelPermalink }}" title="RSS" aria-label="RSS">RSS</a>{{ end }}</h1>
+    {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+  </header>
+
+  {{- partial "daily/section-nav.html" . }}
+  {{- with .Content }}<div class="post-content">{{ . }}</div>{{ end }}
+
+  {{- with site.Data.daily.releases_latest }}
+  <section class="daily-panel">
+    <h2>正在追踪的项目</h2>
+    <p class="daily-muted">最近检查：{{ .updated_at }}</p>
+    <div class="release-track-grid">
+      {{- range .repos }}
+      <div class="release-track">
+        <div class="daily-muted">{{ .category }}</div>
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }} <strong>{{ .tag }}</strong></a>
+        <div class="daily-muted">{{ .published_at }}</div>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- $paginator := .Paginate .RegularPages 10 }}
+  <div class="daily-card-grid">
+    {{- range $paginator.Pages }}
+    <article class="daily-card">
+      <div class="daily-card-body">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p class="daily-muted">{{ .Date.Format "2006-01-02" }}</p>
+        {{- with .Description }}<p>{{ . }}</p>{{ end }}
+      </div>
+    </article>
+    {{- end }}
+  </div>
+  {{- partial "daily/pagination.html" $paginator }}
+</div>
+{{- end }}

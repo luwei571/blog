@@ -1,0 +1,35 @@
+{{- define "main" }}
+<article class="post-single daily-single">
+  <header class="post-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+    <div class="post-meta"><span>{{ .Date.Format "2006-01-02" }}</span></div>
+  </header>
+
+  {{- partial "daily/section-nav.html" . }}
+
+  <div class="daily-wallpaper-list">
+    {{- range .Params.sources }}
+    <section class="daily-wallpaper-item">
+      <div class="daily-wallpaper-head">
+        <h2>{{ .name }}{{ with .title }} · {{ . }}{{ end }}</h2>
+        {{- with .link }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">查看来源</a>{{ end }}
+      </div>
+      {{- with .image }}
+      <figure class="daily-wallpaper-figure">
+        <img src="{{ . | relURL }}" alt="{{ $.Title }}" loading="lazy">
+      </figure>
+      {{- end }}
+      {{- with .description }}<p class="daily-wallpaper-desc">{{ . }}</p>{{ end }}
+      <p class="daily-attribution">
+        {{- with .credit }}作者 / 版权：{{ . }}{{ end }}
+        {{- with .license }} · 许可：{{ . }}{{ end }}
+      </p>
+    </section>
+    {{- end }}
+  </div>
+
+  <p class="daily-source-note">数据来自 Wikimedia Commons、NASA APOD、Bing 等公开来源，图片版权与署名以各来源页面为准。</p>
+</article>
+{{- end }}

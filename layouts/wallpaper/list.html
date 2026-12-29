@@ -1,0 +1,35 @@
+{{- define "main" }}
+<div class="daily-shell">
+  <header class="page-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1>{{ .Title }}{{ with .OutputFormats.Get "rss" }} <a href="{{ .RelPermalink }}" title="RSS" aria-label="RSS">RSS</a>{{ end }}</h1>
+    {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+  </header>
+
+  {{- partial "daily/section-nav.html" . }}
+  {{- with .Content }}<div class="post-content">{{ . }}</div>{{ end }}
+
+  {{- $paginator := .Paginate .RegularPages 10 }}
+  <div class="daily-card-grid">
+    {{- range $paginator.Pages }}
+    {{- $item := . }}
+    <article class="daily-card">
+      {{- with .Params.sources }}
+        {{- with index . 0 }}
+          {{- $src := . }}
+          {{- with index $src "image" }}
+          <a href="{{ $item.RelPermalink }}" class="daily-card-image"><img src="{{ . | relURL }}" alt="{{ $item.Title }}" loading="lazy"></a>
+          {{- end }}
+        {{- end }}
+      {{- end }}
+      <div class="daily-card-body">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p class="daily-muted">{{ .Date.Format "2006-01-02" }}</p>
+        {{- with .Description }}<p>{{ . }}</p>{{ end }}
+      </div>
+    </article>
+    {{- end }}
+  </div>
+  {{- partial "daily/pagination.html" $paginator }}
+</div>
+{{- end }}

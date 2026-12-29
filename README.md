@@ -50,6 +50,24 @@ hugo server -D
 - 自定义域名：`blog.sceau.de`；DNS 中 `blog` 的 CNAME 指向 `luwei571.github.io`。
 - 仓库不需要 Cloudflare API Token；Cloudflare Web Analytics 使用公开的浏览器 beacon token。
 
+## 每日自动更新栏目
+
+站点包含 `/daily/` 聚合入口和四个自动更新栏目：
+
+- `/daily/wallpaper/`：每日壁纸（Wikimedia Commons、NASA APOD；Bing 仅外链）
+- `/daily/today/`：历史上的今天（Wikimedia Feed API）
+- `/daily/releases/`：开源项目更新追踪（GitHub Releases API / Atom Feed）
+- `/daily/markets/`：天气、空气质量、人民币汇率与加密货币行情
+
+实现方式：
+
+- `scripts/daily/run_all.py`：抓取并生成每日 Markdown；单个数据源失败不影响其他栏目。
+- `config/daily/releases.json`：追踪的开源仓库列表。
+- `config/daily/markets.json`：天气城市、汇率目标与加密货币配置。
+- `content/daily/`、`data/daily/`、`static/daily/`：生成的文章、状态与壁纸图片。
+- `.github/workflows/hugo.yml`：每天 UTC 00:00（北京时间 08:00）自动抓取、提交、构建并部署；也支持手动触发并传入 `date`、`only`、`force` 参数补跑。
+- 注意：`content/daily/` 与 `data/daily/state/` 由脚本维护，不建议手工编辑；每日文章不进入搜索索引。
+
 ## 配置说明
 
 - `hugo.toml`：站点标题、菜单、PaperMod 参数、`baseURL`、Giscus、Cloudflare Web Analytics token。

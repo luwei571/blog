@@ -1,0 +1,16 @@
+{
+  "city": {
+    "name": "上海",
+    "latitude": 31.2304,
+    "longitude": 121.4737,
+    "timezone": "Asia/Shanghai"
+  },
+  "fx": {
+    "base": "CNY",
+    "targets": ["USD", "EUR", "JPY", "HKD", "GBP"]
+  },
+  "crypto": [
+    {"id": "bitcoin", "symbol": "BTC", "name": "比特币"},
+    {"id": "ethereum", "symbol": "ETH", "name": "以太坊"}
+  ]
+}

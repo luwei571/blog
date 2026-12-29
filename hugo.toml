@@ -99,6 +99,11 @@ defaultContentLanguage = 'zh'
     url = '/tags/'
     weight = 30
   [[menu.main]]
+    identifier = 'daily'
+    name = '每日'
+    url = '/daily/'
+    weight = 35
+  [[menu.main]]
     identifier = 'search'
     name = '搜索'
     url = '/search/'

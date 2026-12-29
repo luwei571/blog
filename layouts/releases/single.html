@@ -1,0 +1,31 @@
+{{- define "main" }}
+<article class="post-single daily-single">
+  <header class="post-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+    <div class="post-meta"><span>{{ .Date.Format "2006-01-02" }}</span></div>
+  </header>
+
+  {{- partial "daily/section-nav.html" . }}
+
+  <div class="daily-release-list">
+    {{- range .Params.items }}
+    <section class="release-item">
+      <div class="release-head">
+        <div>
+          <span class="release-category">{{ .category }}</span>
+          <h2>{{ .name }} <span class="release-tag">{{ .tag }}</span></h2>
+        </div>
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">查看 Release</a>
+      </div>
+      <p class="daily-muted">{{ .repo }} · {{ .published_at }}{{ if .prerelease }} · 预发布{{ end }}</p>
+      {{- with .title }}<p class="release-title">{{ . }}</p>{{ end }}
+      <p class="release-notes">{{ .notes }}</p>
+    </section>
+    {{- end }}
+  </div>
+
+  <p class="daily-source-note">更新信息来自 GitHub Releases API / Releases Atom Feed，仅保留摘要并链接到原 Release 页面。</p>
+</article>
+{{- end }}
