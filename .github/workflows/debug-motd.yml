@@ -5,12 +5,9 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe MOTD
+      - name: Probe video metadata
         run: |
-          for d in 2026-12-29 2026-12-28 2026-12-27 2026-12-26 2026-12-25; do
-            echo "== $d =="
-            curl -sS --max-time 30 "https://commons.wikimedia.org/w/api.php?action=parse&format=json&page=Template:Motd/$d&prop=images%7Cwikitext&redirects=1" | head -c 1200 || true
-            echo
-          done
-          echo "== imageinfo sample =="
-          curl -sS --max-time 30 'https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiurlwidth=800&titles=File:Example.jpg' | head -c 800 || true
+          echo "== imageinfo =="
+          curl -sS --max-time 30 'https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url%7Cmime%7Csize%7Cmediatype%7Cextmetadata&titles=File:Erawan_Waterfall_by_Don_Ramey_Logan.webm' | head -c 2500 || true
+          echo; echo "== videoinfo =="
+          curl -sS --max-time 30 'https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=videoinfo&viprop=url%7Cmime%7Csize%7Cderivatives%7Cextmetadata&titles=File:Erawan_Waterfall_by_Don_Ramey_Logan.webm' | head -c 4000 || true
