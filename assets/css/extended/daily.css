@@ -311,3 +311,28 @@
         flex-direction: column;
     }
 }
+/* Daily video players */
+.video-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.video-player {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    border-radius: var(--radius, 8px);
+    background: #000;
+}
+
+.video-panel h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.45;
+}
+
+.video-panel p {
+    margin: 0;
+}

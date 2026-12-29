@@ -55,6 +55,7 @@ hugo server -D
 站点包含 `/daily/` 聚合入口和四个自动更新栏目：
 
 - `/daily/wallpaper/`：每日壁纸（Wikimedia Commons、NASA APOD；Bing 仅外链）
+- `/daily/video/`：每日视频（Wikimedia Commons Media of the Day；纯音频日自动跳过，视频不下载入库，页面使用外链播放）
 - `/daily/today/`：历史上的今天（Wikimedia Feed API）
 - `/daily/releases/`：开源项目更新追踪（GitHub Releases API / Atom Feed）
 - `/daily/markets/`：天气、空气质量、人民币汇率与加密货币行情

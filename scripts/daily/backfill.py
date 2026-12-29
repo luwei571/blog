@@ -10,10 +10,12 @@ from common import DATA_DIR, TZ, now_local, save_json
 from fetch_markets import fetch as fetch_markets
 from fetch_releases import fetch as fetch_releases
 from fetch_today import fetch as fetch_today
+from fetch_video import fetch as fetch_video
 from fetch_wallpaper import fetch as fetch_wallpaper
 
 MODULES = {
     "wallpaper": fetch_wallpaper,
+    "video": fetch_video,
     "today": fetch_today,
     "releases": fetch_releases,
     "markets": fetch_markets,
