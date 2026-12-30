@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T11:42:19+08:00",
+  "updated_at": "2026-12-30T11:46:11+08:00",
   "date": "2026-12-30",
   "sources": {
     "apod": {
@@ -23,8 +23,8 @@
       "message": "already exists"
     },
     "commons_city": {
-      "status": "skipped",
-      "message": "Commons 分类没有图片: Category:Featured pictures of places"
+      "status": "ok",
+      "message": "Frankfurt vom Goetheturm 2026 -> /daily/wallpaper/2026-12-30/commons_city-2026-12-30.jpg"
     },
     "commons_architecture": {
       "status": "skipped",
