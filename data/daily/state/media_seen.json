@@ -1,0 +1,24 @@
+{
+  "images": {
+    "earth": [
+      "earth:https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-three/"
+    ],
+    "hubble": [
+      "hubble:https://esahubble.org/images/heic2615a/"
+    ],
+    "eso": [
+      "eso:https://www.eso.org/public/images/potw2652a/"
+    ],
+    "cma": [
+      "cma:130360"
+    ],
+    "europeana": [
+      "europeana:/91619/SMVK_EM_objekt_1059045"
+    ]
+  },
+  "videos": {
+    "nasa_video": [
+      "nasa:art002m1200962241_Goodnight-Earth"
+    ]
+  }
+}

@@ -4,11 +4,13 @@
 {{- $nature := slice -}}
 {{- $city := slice -}}
 {{- $art := slice -}}
+{{- $space := slice -}}
 {{- range $wallpapers -}}
   {{- $m := partial "media/meta.html" . -}}
   {{- if in (slice "自然" "动物" "植物") $m.category -}}{{- $nature = $nature | append . -}}{{- end -}}
   {{- if in (slice "城市" "建筑") $m.category -}}{{- $city = $city | append . -}}{{- end -}}
   {{- if eq $m.category "艺术" -}}{{- $art = $art | append . -}}{{- end -}}
+  {{- if eq $m.category "太空" -}}{{- $space = $space | append . -}}{{- end -}}
 {{- end -}}
 <section class="page-head container">
   <p class="eyebrow">COLLECTIONS / 合集</p>
@@ -44,10 +46,19 @@
     <div class="media-grid">{{- range first 4 $art -}}{{- partial "media/card.html" . -}}{{- end -}}</div>
   </section>
   {{- end -}}
+  {{- if $space -}}
+  <section class="collection-section" id="space">
+    <div class="section-head">
+      <div><p class="eyebrow">04 / SPACE</p><h2>太空与宇宙</h2><p class="section-desc">从地球观测到深空望远镜，收藏星云、行星与宇宙的遥远片刻。</p></div>
+      <span class="section-count">{{ len $space }} 幅</span>
+    </div>
+    <div class="media-grid">{{- range first 4 $space -}}{{- partial "media/card.html" . -}}{{- end -}}</div>
+  </section>
+  {{- end -}}
   {{- if $videos -}}
   <section class="collection-section" id="motion">
     <div class="section-head">
-      <div><p class="eyebrow">04 / MOTION</p><h2>影与动</h2><p class="section-desc">建筑、市集、动画与自然，被时间记录下来的一段段影像。</p></div>
+      <div><p class="eyebrow">05 / MOTION</p><h2>影与动</h2><p class="section-desc">建筑、市集、动画与自然，被时间记录下来的一段段影像。</p></div>
       <span class="section-count">{{ len $videos }} 段</span>
     </div>
     <div class="media-grid media-grid-videos">{{- range first 4 $videos -}}{{- partial "media/card.html" . -}}{{- end -}}</div>

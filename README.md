@@ -7,9 +7,9 @@
 ## 站点结构
 
 - **首页** `/`：今日精选、今日图片/视频、最新影像、主题合集入口。
-- **图片** `/images/`：全部图片，支持按主题筛选；图片详情仍位于 `/daily/wallpaper/<date>/`。
-- **视频** `/videos/`：全部视频；视频详情位于 `/daily/video/<date>/`，播放源使用 Wikimedia Commons 转码外链。
-- **合集** `/collections/`：按自然与生灵、城市与建筑、艺术与人文、影与动编排。
+- **图片** `/images/`：全部图片，支持按自然、动物、植物、艺术、城市、建筑、太空筛选；图片详情位于 `/daily/wallpaper/<date>/`。
+- **视频** `/videos/`：全部视频；视频详情位于 `/daily/video/<date>/`，普通视频使用外链直链，YouTube 来源使用嵌入播放。
+- **合集** `/collections/`：按自然与生灵、城市与建筑、艺术与人文、太空与宇宙、影与动编排。
 - **每日** `/daily/`：最新图片与视频，以及全部影像时间线。
 - **关于** `/about/`：站点说明、来源与许可说明。
 - **旧博客归档** `/posts/`：早期文字文章保留归档；原文字型每日栏目（历史上的今天、开源追踪、行情）已停用并从内容目录移除。
@@ -24,19 +24,18 @@
 
 ## 每日影像更新
 
-当前启用两个自动更新栏目：
-
-- **每日壁纸** `/daily/wallpaper/`：Wikimedia Commons、NASA APOD；Bing 仅保留官方入口。
-- **每日视频** `/daily/video/`：Wikimedia Commons Media of the Day；音频日自动跳过，不下载视频本体。
+- **每日壁纸** `/daily/wallpaper/`：每日抓取 NASA APOD、NASA Earth Observatory、ESA/Hubble、ESO Picture of the Week；按星期轮换抓取 The Met Open Access、Art Institute of Chicago、Cleveland Museum of Art、Smithsonian Open Access、Europeana、Openverse、Library of Congress、NYPL Digital Collections，以及 Wikimedia Commons 的动物、植物、城市、建筑精选分类。原有的 Wikimedia Commons POTD / Bing 来源脚本保留，与多源脚本并存。
+- **每日视频** `/daily/video/`：原有 Wikimedia Commons Media of the Day，加上 NASA Image and Video Library、Internet Archive Movies、YouTube 频道 RSS（默认 NASA 频道，配置在 `config/daily/media.json`）。
 
 实现方式：
 
-- `scripts/daily/run_all.py`：抓取当日图片与视频，生成 Markdown 和元数据；单个来源失败不影响其他内容。
+- `scripts/daily/run_all.py`：抓取当日图片与视频，生成 Markdown 和元数据；单个来源失败不影响其他内容。模块可选项：`wallpaper,images,video,videos`。
+- `scripts/daily/fetch_images.py` / `scripts/daily/fetch_videos.py`：多来源图片与视频抓取脚本，按来源记录状态到 `data/daily/images_status.json`、`data/daily/videos_status.json`，去重记录写入 `data/daily/state/media_seen.json`。
 - `scripts/daily/backfill.py`：补跑历史日期，`--end-date` 为排除端点。
 - `content/daily/`：生成的 Markdown 内容，支持 `display_title`、`display_category`、`display_desc` 覆盖展示文案；缺省时模板会自动清理来源标题并推断分类。
 - `data/daily/`、`static/daily/`：抓取状态、图片和视频封面。
-- `.github/workflows/hugo.yml`：每天 UTC 00:00（北京时间 08:00）自动抓取、提交、构建并部署；也支持手动触发 `date`、`only`（`wallpaper,video`）、`force`、`backfill`。
-- 旧文字栏目模板和相关内容已移除；`scripts/daily/` 中保留的旧抓取脚本当前不参与工作流。
+- `.github/workflows/hugo.yml`：每天 UTC 00:00（北京时间 08:00）自动抓取、提交、构建并部署；也支持手动触发 `date`、`only`（`wallpaper,images,video,videos`）、`force`、`backfill`。可选 Secrets：`SMITHSONIAN_API_KEY`、`EUROPEANA_API_KEY`、`NYPL_API_TOKEN`（NYPL 未设置时自动跳过）。
+- 旧文字栏目模板和相关内容已移除；`scripts/daily/` 中的 Wikimedia POTD / MOTD 旧抓取脚本与多源脚本并存，由 `run_all.py` 统一调度。
 
 ## 本地开发
 

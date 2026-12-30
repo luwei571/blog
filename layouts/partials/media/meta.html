@@ -42,13 +42,17 @@
   {{- $lower := lower $title -}}
   {{- if eq $type "video" -}}
     {{- $category = "影像" -}}
+  {{- else if findRE "telescope|nebula|galaxy|planet|moon|mars|jupiter|saturn|astronaut|satellite|hubble|esa/hubble|eso picture|space observatory|milky way|star cluster|astronom" $lower -}}
+    {{- $category = "太空" -}}
   {{- else if findRE "ibex|owl|duck|fish|pez|bird|animal|wildlife" $lower -}}
     {{- $category = "动物" -}}
   {{- else if findRE "flower|amaryllis|plant|garden|conservatory|blossom" $lower -}}
     {{- $category = "植物" -}}
-  {{- else if findRE "barcelona|lamp|street|city|building|architecture" $lower -}}
+  {{- else if findRE "cathedral|church|tower|bridge|castle|palace|architecture|greenhouse" $lower -}}
+    {{- $category = "建筑" -}}
+  {{- else if findRE "barcelona|lamp|street|city|building" $lower -}}
     {{- $category = "城市" -}}
-  {{- else if findRE "painting|stained|glass|art|museum|portrait" $lower -}}
+  {{- else if findRE "painting|stained|glass|art|museum|portrait|sculpture" $lower -}}
     {{- $category = "艺术" -}}
   {{- else -}}
     {{- $category = $defaultCategory -}}

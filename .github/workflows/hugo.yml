@@ -17,7 +17,7 @@ on:
         required: false
         type: string
       only:
-        description: "Comma-separated modules: wallpaper,video"
+        description: "Comma-separated modules: wallpaper,images,video,videos"
         required: false
         type: string
       force:
@@ -57,6 +57,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
+          SMITHSONIAN_API_KEY: ${{ secrets.SMITHSONIAN_API_KEY }}
+          EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}
+          NYPL_API_TOKEN: ${{ secrets.NYPL_API_TOKEN }}
           DAILY_DATE: ${{ github.event.inputs.date }}
           DAILY_ONLY: ${{ github.event.inputs.only }}
           DAILY_FORCE: ${{ github.event.inputs.force }}

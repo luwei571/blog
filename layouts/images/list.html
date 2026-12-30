@@ -9,11 +9,13 @@
 <section class="container gallery-section">
   <div class="filter-bar" role="group" aria-label="按主题筛选图片">
     <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">全部</button>
+    <button type="button" class="filter-pill" data-filter="自然" aria-pressed="false">自然</button>
     <button type="button" class="filter-pill" data-filter="动物" aria-pressed="false">动物</button>
     <button type="button" class="filter-pill" data-filter="植物" aria-pressed="false">植物</button>
     <button type="button" class="filter-pill" data-filter="艺术" aria-pressed="false">艺术</button>
     <button type="button" class="filter-pill" data-filter="城市" aria-pressed="false">城市</button>
     <button type="button" class="filter-pill" data-filter="建筑" aria-pressed="false">建筑</button>
+    <button type="button" class="filter-pill" data-filter="太空" aria-pressed="false">太空</button>
   </div>
   <div class="media-grid" id="media-grid" data-media-grid>
     {{- range $items -}}{{- partial "media/card.html" . -}}{{- end -}}

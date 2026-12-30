@@ -7,12 +7,16 @@ import traceback
 from datetime import datetime, timedelta
 
 from common import DATA_DIR, TZ, now_local, save_json
+from fetch_images import fetch as fetch_images
 from fetch_video import fetch as fetch_video
+from fetch_videos import fetch as fetch_videos
 from fetch_wallpaper import fetch as fetch_wallpaper
 
 MODULES = {
     "wallpaper": fetch_wallpaper,
+    "images": fetch_images,
     "video": fetch_video,
+    "videos": fetch_videos,
 }
 
 

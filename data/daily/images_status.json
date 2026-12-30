@@ -1,0 +1,38 @@
+{
+  "updated_at": "2026-12-30T11:18:25+08:00",
+  "date": "2026-12-30",
+  "sources": {
+    "apod": {
+      "status": "skipped",
+      "message": "APOD 今日为视频、版权图片或接口不可用"
+    },
+    "earth": {
+      "status": "skipped",
+      "message": "already exists"
+    },
+    "hubble": {
+      "status": "skipped",
+      "message": "already exists"
+    },
+    "eso": {
+      "status": "skipped",
+      "message": "already exists"
+    },
+    "cma": {
+      "status": "skipped",
+      "message": "already exists"
+    },
+    "commons_city": {
+      "status": "error",
+      "message": "request failed for https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=categorymembers&gcmtitle=Category%3AFeatured+pictures+of+places&gcmtype=file&gcmsort=timestamp&gcmdir=desc&gcmlimit=30&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=1600: <urlopen error _ssl.c:1015: The handshake operation timed out>"
+    },
+    "commons_architecture": {
+      "status": "error",
+      "message": "request failed for https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=categorymembers&gcmtitle=Category%3AFeatured+pictures+of+architecture&gcmtype=file&gcmsort=timestamp&gcmdir=desc&gcmlimit=30&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=1600: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    },
+    "europeana": {
+      "status": "skipped",
+      "message": "already exists"
+    }
+  }
+}

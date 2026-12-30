@@ -13,10 +13,12 @@
   <div class="detail-grid">
     <figure class="detail-figure detail-figure-video">
       {{- with .Params.video -}}
-        {{- if .video_url -}}
+        {{- if .embed_url -}}
+        <iframe class="video-player" src="{{ .embed_url }}" title="{{ $.Params.display_title | default .title }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        {{- else if .video_url -}}
         <video class="video-player" controls preload="none" playsinline{{ with .poster }} poster="{{ . | relURL }}"{{ end }}>
           <source src="{{ .video_url }}" type="{{ .mime }}">
-          您的浏览器不支持视频播放，请前往 <a href="{{ .page_url }}">Wikimedia Commons</a> 查看原视频。
+          您的浏览器不支持视频播放，请前往 <a href="{{ .page_url }}">{{ .name | default "原始来源" }}</a> 查看原视频。
         </video>
         {{- end -}}
       {{- end -}}
@@ -36,7 +38,7 @@
       <div class="detail-actions">
         {{- with $meta.link -}}<a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">查看原始页面</a>{{- end -}}
       </div>
-      <p class="detail-note">视频播放源来自 Wikimedia Commons 转码文件，需联网播放。</p>
+      <p class="detail-note">视频通过来源站外链或官方播放器播放，需联网观看；视频文件不存入本仓库。</p>
     </aside>
   </div>
   {{- if $related -}}
