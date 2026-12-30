@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T11:36:06+08:00",
-  "date": "2027-01-01",
+  "updated_at": "2026-12-30T11:21:51+08:00",
+  "date": "2026-12-30",
   "sources": {
     "apod": {
       "status": "skipped",
@@ -8,7 +8,7 @@
     },
     "earth": {
       "status": "skipped",
-      "message": "没有新的未发布图片"
+      "message": "already exists"
     },
     "hubble": {
       "status": "skipped",
@@ -18,17 +18,21 @@
       "status": "skipped",
       "message": "already exists"
     },
-    "aic": {
-      "status": "ok",
-      "message": "The Mill Pond -> /daily/wallpaper/2027-01-01/aic-2027-01-01.jpg"
-    },
-    "commons_plant": {
+    "cma": {
       "status": "skipped",
       "message": "already exists"
     },
-    "loc": {
+    "commons_city": {
+      "status": "skipped",
+      "message": "Commons 分类没有图片: Category:Featured pictures of places"
+    },
+    "commons_architecture": {
       "status": "ok",
-      "message": "Carnegie Survey of the Architecture of the South -> /daily/wallpaper/2027-01-01/loc-2027-01-01.jpg"
+      "message": "Luxembourg City Hall (54540726309).jpg -> /daily/wallpaper/2026-12-30/commons_architecture-2026-12-30.jpg"
+    },
+    "europeana": {
+      "status": "skipped",
+      "message": "already exists"
     }
   }
 }

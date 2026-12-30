@@ -509,26 +509,60 @@ def fetch_smithsonian(date_obj: datetime, date_str: str, source: ImageSource) ->
 
 def fetch_commons_category(date_obj: datetime, date_str: str, source: ImageSource) -> list[dict]:
     category = str(source.arg or "")
-    params = {
-        "action": "query",
-        "format": "json",
-        "generator": "categorymembers",
-        "gcmtitle": category,
-        "gcmtype": "file",
-        "gcmsort": "timestamp",
-        "gcmdir": "desc",
-        "gcmlimit": "30",
-        "prop": "imageinfo",
-        "iiprop": "url|mime|extmetadata",
-        "iiurlwidth": "1600",
-    }
-    data = get_json(
-        "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params),
-        headers={"User-Agent": "blog.sceau.de-daily/1.0 (https://blog.sceau.de/)"},
-        timeout=30,
-        retries=2,
-    )
-    pages = list(((data.get("query") if isinstance(data, dict) else {}) or {}).get("pages", {}).values())
+    headers = {"User-Agent": "blog.sceau.de-daily/1.0 (https://blog.sceau.de/)"}
+
+    def query_pages(cat: str) -> list[dict]:
+        params = {
+            "action": "query",
+            "format": "json",
+            "generator": "categorymembers",
+            "gcmtitle": cat,
+            "gcmtype": "file",
+            "gcmsort": "timestamp",
+            "gcmdir": "desc",
+            "gcmlimit": "30",
+            "prop": "imageinfo",
+            "iiprop": "url|mime|extmetadata",
+            "iiurlwidth": "1600",
+        }
+        data = get_json(
+            "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params),
+            headers=headers,
+            timeout=30,
+            retries=2,
+        )
+        return list(((data.get("query") if isinstance(data, dict) else {}) or {}).get("pages", {}).values())
+
+    pages = query_pages(category)
+    if not pages:
+        # Some featured-picture categories only contain subcategories.
+        sub_data = get_json(
+            "https://commons.wikimedia.org/w/api.php?"
+            + urllib.parse.urlencode(
+                {
+                    "action": "query",
+                    "format": "json",
+                    "list": "categorymembers",
+                    "cmtitle": category,
+                    "cmtype": "subcat",
+                    "cmlimit": "50",
+                }
+            ),
+            headers=headers,
+            timeout=30,
+            retries=2,
+        )
+        subcats = [
+            m.get("title")
+            for m in ((sub_data.get("query") if isinstance(sub_data, dict) else {}) or {}).get("categorymembers", [])
+            if isinstance(m, dict) and str(m.get("title") or "").startswith("Category:")
+        ]
+        if subcats:
+            start = date_obj.toordinal() % len(subcats)
+            for sub in (subcats[start:] + subcats[:start])[:6]:
+                pages = query_pages(sub)
+                if pages:
+                    break
     if not pages:
         raise SkipSource(f"Commons 分类没有图片: {category}")
     # Rotate starts so different dates sample different files.
