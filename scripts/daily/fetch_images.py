@@ -563,6 +563,16 @@ def fetch_commons_category(date_obj: datetime, date_str: str, source: ImageSourc
                 pages = query_pages(sub)
                 if pages:
                     break
+    if not pages and source.key == "commons_city":
+        for alt in (
+            "Category:Featured pictures of cities",
+            "Category:Featured pictures of cityscapes",
+            "Category:Featured pictures of streets",
+            "Category:Featured pictures of architecture",
+        ):
+            pages = query_pages(alt)
+            if pages:
+                break
     if not pages:
         raise SkipSource(f"Commons 分类没有图片: {category}")
     # Rotate starts so different dates sample different files.
