@@ -7,8 +7,9 @@
   <div class="page-count">共 {{ len $items }} 段影像</div>
 </section>
 <section class="container gallery-section">
-  <div class="media-grid media-grid-videos">
+  <div class="media-grid media-grid-videos" data-media-grid data-page-size="12">
     {{- range $items -}}{{- partial "media/card.html" . -}}{{- end -}}
   </div>
+  <nav class="pagination" data-pagination aria-label="视频分页" hidden></nav>
 </section>
 {{ end }}

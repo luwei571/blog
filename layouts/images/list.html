@@ -17,9 +17,10 @@
     <button type="button" class="filter-pill" data-filter="建筑" aria-pressed="false">建筑</button>
     <button type="button" class="filter-pill" data-filter="太空" aria-pressed="false">太空</button>
   </div>
-  <div class="media-grid" id="media-grid" data-media-grid>
+  <div class="media-grid" id="media-grid" data-media-grid data-page-size="12">
     {{- range $items -}}{{- partial "media/card.html" . -}}{{- end -}}
   </div>
   <p class="empty-state" data-empty hidden>这个分类下暂时还没有图片。</p>
+  <nav class="pagination" data-pagination aria-label="图片分页" hidden></nav>
 </section>
 {{ end }}

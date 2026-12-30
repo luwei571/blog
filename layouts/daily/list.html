@@ -43,8 +43,9 @@
   <div class="section-head">
     <div><p class="eyebrow">TIMELINE / 时间线</p><h2>最近更新</h2></div>
   </div>
-  <div class="media-grid">
+  <div class="media-grid" data-media-grid data-page-size="12">
     {{- range $all -}}{{- partial "media/card.html" . -}}{{- end -}}
   </div>
+  <nav class="pagination" data-pagination aria-label="每日更新分页" hidden></nav>
 </section>
 {{ end }}
