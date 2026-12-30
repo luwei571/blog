@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T11:33:16+08:00",
-  "date": "2027-01-05",
+  "updated_at": "2026-12-30T11:36:06+08:00",
+  "date": "2027-01-01",
   "sources": {
     "apod": {
       "status": "skipped",
@@ -11,24 +11,24 @@
       "message": "没有新的未发布图片"
     },
     "hubble": {
-      "status": "ok",
-      "message": "A beacon of light in swirls of dust -> /daily/wallpaper/2027-01-05/hubble-2027-01-05.jpg"
+      "status": "skipped",
+      "message": "already exists"
     },
     "eso": {
       "status": "skipped",
-      "message": "图片下载失败: unsupported image URL scheme: "
+      "message": "already exists"
     },
     "aic": {
       "status": "ok",
-      "message": "Stack of Wheat (Thaw, Sunset) -> /daily/wallpaper/2027-01-05/aic-2027-01-05.jpg"
-    },
-    "smithsonian": {
-      "status": "ok",
-      "message": "Mrs. George S. Brown (Harriet Eaton) -> /daily/wallpaper/2027-01-05/smithsonian-2027-01-05.jpg"
+      "message": "The Mill Pond -> /daily/wallpaper/2027-01-01/aic-2027-01-01.jpg"
     },
     "commons_plant": {
+      "status": "skipped",
+      "message": "already exists"
+    },
+    "loc": {
       "status": "ok",
-      "message": "Uitlopende knoppen van een esdoorn (Acer platanoides). 12-04-2026 (d.j.b.) -> /daily/wallpaper/2027-01-05/commons_plant-2027-01-05.jpg"
+      "message": "Carnegie Survey of the Architecture of the South -> /daily/wallpaper/2027-01-01/loc-2027-01-01.jpg"
     }
   }
 }

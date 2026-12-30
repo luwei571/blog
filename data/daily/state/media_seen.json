@@ -45,7 +45,11 @@
       "openverse:836f7e8f-4ffe-4c8a-8027-a3ac6df77abf"
     ],
     "aic": [
-      "aic:100191"
+      "aic:100191",
+      "aic:151108"
+    ],
+    "loc": [
+      "loc:http://www.loc.gov/collections/carnegie-survey-architecture-of-the-south/about-this-collection/"
     ]
   },
   "videos": {
