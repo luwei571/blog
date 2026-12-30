@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T11:21:41+08:00",
+  "updated_at": "2026-12-30T11:42:03+08:00",
   "date": "2026-12-30",
   "modules": {
     "wallpaper": {
@@ -23,8 +23,8 @@
       "message": "no video on this date (audio or missing)"
     },
     "images": {
-      "status": "ok",
-      "message": "1 image(s), 7 skipped, 0 error(s)"
+      "status": "skipped",
+      "message": "0 images, 8 skipped"
     },
     "videos": {
       "status": "skipped",

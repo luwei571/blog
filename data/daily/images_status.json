@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T11:21:51+08:00",
+  "updated_at": "2026-12-30T11:42:19+08:00",
   "date": "2026-12-30",
   "sources": {
     "apod": {
@@ -27,8 +27,8 @@
       "message": "Commons 分类没有图片: Category:Featured pictures of places"
     },
     "commons_architecture": {
-      "status": "ok",
-      "message": "Luxembourg City Hall (54540726309).jpg -> /daily/wallpaper/2026-12-30/commons_architecture-2026-12-30.jpg"
+      "status": "skipped",
+      "message": "already exists"
     },
     "europeana": {
       "status": "skipped",
