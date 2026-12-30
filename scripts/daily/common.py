@@ -162,6 +162,7 @@ def download_image(
     *,
     allowed_hosts: list[str] | None = None,
     max_bytes: int = 8 * 1024 * 1024,
+    headers: dict | None = None,
 ) -> str:
     """Download an image to static/daily/... and return its site-relative URL."""
     parsed = urllib.parse.urlparse(url)
@@ -184,8 +185,11 @@ def download_image(
             rel = existing.relative_to(STATIC_DIR).as_posix()
             return "/" + rel
 
-    _, headers, body = request(url, headers={"Accept": "image/*"}, timeout=30, retries=2)
-    content_type = _header_value(headers, "Content-Type").split(";")[0].strip().lower()
+    request_headers = {"Accept": "image/*"}
+    if headers:
+        request_headers.update(headers)
+    _, resp_headers, body = request(url, headers=request_headers, timeout=30, retries=2)
+    content_type = _header_value(resp_headers, "Content-Type").split(";")[0].strip().lower()
     if not content_type.startswith("image/"):
         raise ValueError(f"not an image response: {content_type or 'unknown'}")
     if not body or len(body) > max_bytes:

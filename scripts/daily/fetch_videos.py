@@ -325,7 +325,7 @@ def fetch_youtube(date_obj: datetime, date_str: str, source: VideoSource) -> lis
                     entry.get("link") or f"https://www.youtube.com/watch?v={video_id}",
                     embed_url=f"https://www.youtube.com/embed/{video_id}",
                     poster_url=poster,
-                    allowed_poster_hosts=["i.ytimg.com", "img.youtube.com"],
+                    allowed_poster_hosts=["ytimg.com", "img.youtube.com", "youtube.com"],
                     mime="text/html",
                     credit=channel_name,
                     license_text="版权归频道方所有，仅嵌入官方播放器，不下载视频",

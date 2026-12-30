@@ -89,6 +89,7 @@ def _candidate(
     description: str,
     allowed_hosts: list[str] | None,
     dedupe: str,
+    headers: dict | None = None,
 ) -> dict:
     clean_title = clean_text(title) or f"{name} 图片"
     clean_desc = clean_text(description, 420)
@@ -106,6 +107,7 @@ def _candidate(
         "license": clean_text(license_text),
         "allowed_hosts": allowed_hosts,
         "dedupe": dedupe,
+        "headers": headers or {},
     }
 
 
@@ -364,6 +366,10 @@ def fetch_aic(date_obj: datetime, date_str: str, source: ImageSource) -> list[di
                 desc,
                 ["www.artic.edu", "api.artic.edu", "artic.edu"],
                 f"aic:{obj.get('id')}",
+                headers={
+                    "Referer": "https://www.artic.edu/",
+                    "AIC-User-Agent": "Pianke daily image bot (https://blog.sceau.de/)",
+                },
             )
         )
         if len(rows) >= 4:
@@ -958,6 +964,7 @@ def fetch(date_str: str, force: bool = False, historical: bool = False) -> tuple
                     f"{source.key}-{date_str}",
                     allowed_hosts=candidate.get("allowed_hosts"),
                     max_bytes=12 * 1024 * 1024,
+                    headers=candidate.get("headers") or None,
                 )
             except Exception as exc:  # noqa: BLE001
                 last_error = str(exc)
