@@ -29,6 +29,11 @@ on:
         description: "Backfill N days before date, e.g. date=2026-02-01 backfill=31 for Jan 2026"
         required: false
         type: string
+      auto_backfill:
+        description: "Run one automatic 2026 backfill batch now (bypasses daily cooldown)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -65,11 +70,31 @@ jobs:
           DAILY_FORCE: ${{ github.event.inputs.force }}
           DAILY_BACKFILL_DAYS: ${{ github.event.inputs.backfill }}
         run: |
-          python3 -m pip install --quiet --break-system-packages pyyaml
+          python3 -m pip install --quiet --break-system-packages pyyaml pillow
           if [ -n "$DAILY_BACKFILL_DAYS" ]; then
             python3 scripts/daily/backfill.py
           else
             python3 scripts/daily/run_all.py
+          fi
+
+      - name: Auto backfill 2026
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.payload == '')
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
+          SMITHSONIAN_API_KEY: ${{ secrets.SMITHSONIAN_API_KEY }}
+          EUROPEANA_API_KEY: ${{ secrets.EUROPEANA_API_KEY }}
+          NYPL_API_TOKEN: ${{ secrets.NYPL_API_TOKEN }}
+          DAILY_FORCE: "false"
+          AUTO_BACKFILL: ${{ github.event.inputs.auto_backfill }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] || [ "${AUTO_BACKFILL,,}" = "true" ]; then
+            if [ "${AUTO_BACKFILL,,}" = "true" ]; then
+              python3 scripts/daily/auto_backfill.py --force
+            else
+              python3 scripts/daily/auto_backfill.py
+            fi
           fi
 
       - name: Commit daily content

@@ -34,7 +34,8 @@
 - `scripts/daily/backfill.py`：补跑历史日期，`--end-date` 为排除端点。
 - `content/daily/`：生成的 Markdown 内容，支持 `display_title`、`display_category`、`display_desc` 覆盖展示文案；缺省时模板会自动清理来源标题并推断分类。
 - `data/daily/`、`static/daily/`：抓取状态、图片和视频封面。
-- `.github/workflows/hugo.yml`：每 3 小时自动抓取、提交、构建并部署；也支持手动触发 `date`、`only`（`wallpaper,images,video,videos`）、`force`、`backfill`。补抓历史区间用 `date` 作为结束日期（不含）并设置 `backfill` 天数，例如 `date=2026-02-01`、`backfill=31` 即补抓 2026 年 1 月整月。可选 Secrets：`SMITHSONIAN_API_KEY`、`EUROPEANA_API_KEY`、`NYPL_API_TOKEN`（NYPL 未设置时自动跳过）。
+- `.github/workflows/hugo.yml`：每 3 小时自动抓取、提交、构建并部署；也支持手动触发 `date`、`only`（`wallpaper,images,video,videos`）、`force`、`backfill`、`auto_backfill`。补抓历史区间用 `date` 作为结束日期（不含）并设置 `backfill` 天数，例如 `date=2026-02-01`、`backfill=31` 即补抓 2026 年 1 月整月。可选 Secrets：`SMITHSONIAN_API_KEY`、`EUROPEANA_API_KEY`、`NYPL_API_TOKEN`（NYPL 未设置时自动跳过）。
+- `scripts/daily/auto_backfill.py`：2026 全年自动补抓脚本。每天最多执行 1 个月，按 1 月至 12 月顺序自动补抓并记录到 `data/daily/auto_backfill.json`；定时任务自动运行，不需要手动触发。新下载且超过 1 MB 的图片会自动压缩到最长边 1920px、JPEG 质量 82，避免 GitHub Pages 超过 1 GB；当 `static/daily` 超过 900 MB 时会自动暂停并在日志中说明。补抓失败的月份最多重试 2 次，仍缺日期的月份会记录为 `done_with_gaps` 后继续下一个月。手动立即补抓一轮可触发 `workflow_dispatch` 并勾选 `auto_backfill`。
 - 旧文字栏目模板和相关内容已移除；`scripts/daily/` 中的 Wikimedia POTD / MOTD 旧抓取脚本与多源脚本并存，由 `run_all.py` 统一调度。
 
 ## 本地开发
