@@ -1,10 +1,1 @@
-{{- $img := . -}}
-{{- $thumb := $img -}}
-{{- if hasPrefix $img "/daily/" -}}
-  {{- $rel := strings.TrimPrefix "/daily/" $img -}}
-  {{- $candidate := printf "static/thumbs/daily/%s" $rel -}}
-  {{- if fileExists $candidate -}}
-    {{- $thumb = printf "/thumbs/daily/%s" $rel -}}
-  {{- end -}}
-{{- end -}}
-{{- return $thumb -}}
+{{- return (partial "media/image.html" (dict "image" . "variant" "large")).src -}}

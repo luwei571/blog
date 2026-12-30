@@ -1,0 +1,17 @@
+{{- $img := .image -}}
+{{- $variant := .variant | default "card" -}}
+{{- $src := $img -}}
+{{- $lqip := "" -}}
+{{- with site.Data.generated -}}
+  {{- with .thumbs -}}
+    {{- with index . $img -}}
+      {{- if eq $variant "large" -}}
+        {{- $src = .large | default .card -}}
+      {{- else -}}
+        {{- $src = .card -}}
+      {{- end -}}
+      {{- $lqip = .lqip | default "" -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "src" $src "lqip" $lqip) -}}

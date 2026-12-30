@@ -3,8 +3,8 @@
 <article class="media-card" data-category="{{ $meta.category }}" data-media-type="{{ $meta.type }}">
   <a class="media-card-media" href="{{ $p.RelPermalink }}" aria-label="查看{{ $meta.kind }}：{{ $meta.title }}">
     {{- with $meta.image -}}
-    {{- $thumb := partial "media/thumb.html" . -}}
-    <img src="{{ $thumb | relURL }}" alt="{{ $meta.title }}" decoding="async">
+    {{- $image := partial "media/image.html" (dict "image" . "variant" "card") -}}
+    <img src="{{ $image.src | relURL }}" alt="{{ $meta.title }}" decoding="async"{{ with $image.lqip }} style="{{ printf "background-image:url('%s')" . | safeCSS }}"{{ end }}>
     {{- else -}}
     <span class="media-placeholder" aria-hidden="true"></span>
     {{- end -}}

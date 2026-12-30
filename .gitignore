@@ -4,6 +4,8 @@ public-preview/
 resources/_gen/
 .hugo_build.lock
 static/thumbs/
+static/thumbs-large/
+data/generated/
 
 # OS / editor
 .DS_Store
