@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T22:51:50+08:00",
-  "date": "2026-12-29",
+  "updated_at": "2026-12-30T08:53:06+08:00",
+  "date": "2026-12-30",
   "modules": {
     "wallpaper": {
       "status": "ok",
@@ -12,11 +12,15 @@
     },
     "releases": {
       "status": "ok",
-      "message": "13 releases"
+      "message": "3 releases"
     },
     "markets": {
       "status": "ok",
       "message": "weather, fx, 2 crypto"
+    },
+    "video": {
+      "status": "skipped",
+      "message": "no video on this date (audio or missing)"
     }
   }
 }

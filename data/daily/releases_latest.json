@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T22:46:28+08:00",
+  "updated_at": "2026-12-30T08:53:13+08:00",
   "repos": [
     {
       "repo": "gohugoio/hugo",
@@ -21,9 +21,9 @@
       "repo": "DIYgod/RSSHub",
       "name": "RSSHub",
       "category": "RSS",
-      "tag": "v2026.12.29-9041.gec3174f",
+      "tag": "v2026.12.29-9044.gdf3a2ba",
       "published_at": "2026-12-29",
-      "url": "https://github.com/DIYgod/RSSHub/releases/tag/v2026.12.29-9041.gec3174f"
+      "url": "https://github.com/DIYgod/RSSHub/releases/tag/v2026.12.29-9044.gdf3a2ba"
     },
     {
       "repo": "cloudflare/workers-sdk",

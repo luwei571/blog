@@ -14,7 +14,7 @@
         "gohugoio/hugo@v0.173.1",
         "gohugoio/hugo@v0.173.2"
       ],
-      "etag": "\"30c3303781bcc15ff16d8e3dcf9bb78cff407c4e85db45624901c51a91c9ab84\"",
+      "etag": "\"57b62d0f191355fff701da69ba1d2c3d96ed62a1e0937909c2ac58ae72ef4e21\"",
       "latest": {
         "repo": "gohugoio/hugo",
         "name": "Hugo",
@@ -36,7 +36,7 @@
         "adityatelange/hugo-PaperMod@v7.0",
         "adityatelange/hugo-PaperMod@v8.0"
       ],
-      "etag": "\"b01a478f85ee2a90ecaa657fa8b9913e713e2b1a22b6496c3cd8e047553984fa\"",
+      "etag": "\"8339597fd8f3c380f248e218cd5fe78af095305759fe584d002a7306349f758e\"",
       "latest": {
         "repo": "adityatelange/hugo-PaperMod",
         "name": "PaperMod",
@@ -58,16 +58,19 @@
         "DIYgod/RSSHub@v2026.12.29-9038.g0021df0",
         "DIYgod/RSSHub@v2026.12.29-9039.g13ddd08",
         "DIYgod/RSSHub@v2026.12.29-9040.ga965ca0",
-        "DIYgod/RSSHub@v2026.12.29-9041.gec3174f"
+        "DIYgod/RSSHub@v2026.12.29-9041.gec3174f",
+        "DIYgod/RSSHub@v2026.12.29-9042.gfbf8a8b",
+        "DIYgod/RSSHub@v2026.12.29-9043.g10afd37",
+        "DIYgod/RSSHub@v2026.12.29-9044.gdf3a2ba"
       ],
-      "etag": "\"a119e747e8a85c21eec42a7848682e549174d571c0ecc2d963b6b5253f94087f\"",
+      "etag": "\"0c2178c1e72872ae9907246d47d71b33278f7f9c48cda8cdc3b5658c74e05d10\"",
       "latest": {
         "repo": "DIYgod/RSSHub",
         "name": "RSSHub",
         "category": "RSS",
-        "tag": "v2026.12.29-9041.gec3174f",
+        "tag": "v2026.12.29-9044.gdf3a2ba",
         "published_at": "2026-12-29",
-        "url": "https://github.com/DIYgod/RSSHub/releases/tag/v2026.12.29-9041.gec3174f"
+        "url": "https://github.com/DIYgod/RSSHub/releases/tag/v2026.12.29-9044.gdf3a2ba"
       }
     },
     "cloudflare/workers-sdk": {
@@ -84,7 +87,7 @@
         "cloudflare/workers-sdk@wrangler@4.176.2",
         "cloudflare/workers-sdk@wrangler@4.177.0"
       ],
-      "etag": "\"39ca358cb6aa329a34c4993d33c1974e45f543edfcd6ce6c03e99d6647a47aba\"",
+      "etag": "\"fbbc12f01786d5f4ae6e1d23c2c6ea05179f6f466aeae734de0356b215a0cb02\"",
       "latest": {
         "repo": "cloudflare/workers-sdk",
         "name": "Cloudflare Workers SDK",
@@ -108,7 +111,7 @@
         "cloudflare/wrangler-action@v4.1.2",
         "cloudflare/wrangler-action@v4.1.3"
       ],
-      "etag": "\"c162c779fc703da6deecae4f447e85d8925e8de989ea376def15632727519aec\"",
+      "etag": "\"7dd51a6c5c2743c9dd3270453b62f520afe356713d767f18ce7b352831ecffde\"",
       "latest": {
         "repo": "cloudflare/wrangler-action",
         "name": "Wrangler Action",
@@ -132,7 +135,7 @@
         "actions/checkout@v7.0.0",
         "actions/checkout@v7.0.1"
       ],
-      "etag": "\"ccaddaa5e0d3d175c8b1bddd6e13cf34ad41c114d38665256b68627824ae4885\"",
+      "etag": "\"02e4c89cf3bbad58dae40ad2e61c66b01eca2ea0e94e82e97461dca73a9f8c17\"",
       "latest": {
         "repo": "actions/checkout",
         "name": "actions/checkout",
@@ -156,7 +159,7 @@
         "actions/configure-pages@v5.0.0",
         "actions/configure-pages@v6.0.0"
       ],
-      "etag": "\"1c7cd928d0342f9675a4282525729c7b9c7ccaee2abf4c1222b31ec59ba3e34d\"",
+      "etag": "\"ca30699bb88f3af75409403c8d05d18f243d0edbf497b88f769950be493e6bb7\"",
       "latest": {
         "repo": "actions/configure-pages",
         "name": "actions/configure-pages",
@@ -180,7 +183,7 @@
         "actions/upload-pages-artifact@v5.0.0",
         "actions/upload-pages-artifact@v5.0.1"
       ],
-      "etag": "\"f7cb35fff4a3aa0b751ba96ea24717255e8552e25e3e83ac8db5cf72d5f9ca12\"",
+      "etag": "\"ab4585fc8168df08fe412c3c482c3cb55ac6c29d7c3db0b94874af95c30bb45d\"",
       "latest": {
         "repo": "actions/upload-pages-artifact",
         "name": "actions/upload-pages-artifact",
@@ -204,7 +207,7 @@
         "actions/deploy-pages@v5.0.0",
         "actions/deploy-pages@v5.0.1"
       ],
-      "etag": "\"f929964a7ed35c74fa7979d1c16e00ce5e58e8dd80bd6220801de8a9acfd84ad\"",
+      "etag": "\"39af885978d46ef020019af367ebf326cefa360ffd5efab399b9aae0d8d4a097\"",
       "latest": {
         "repo": "actions/deploy-pages",
         "name": "actions/deploy-pages",
@@ -224,7 +227,7 @@
         "immich-app/immich@v4.0.0",
         "immich-app/immich@v4.0.1"
       ],
-      "etag": "\"9ef7d9d44abe4950347ff1aa3df9f29dfeab2d4292809c972678f006bd1860d4\"",
+      "etag": "\"58020b653e8b5c9b0e804c87de487254b77465f0efd319d9e50f5de3d7f914cd\"",
       "latest": {
         "repo": "immich-app/immich",
         "name": "Immich",
@@ -248,7 +251,7 @@
         "Stirling-Tools/Stirling-PDF@v3.6.2",
         "Stirling-Tools/Stirling-PDF@v3.6.3"
       ],
-      "etag": "\"d468ec3cf4c2bbd167acfeea830f07a6be4287927f6fd832f34a446c2c95ad39\"",
+      "etag": "\"53688e2955b520a23d5d85e8d5340e17282b2ed90ca4965c06473f3e187273cd\"",
       "latest": {
         "repo": "Stirling-Tools/Stirling-PDF",
         "name": "Stirling-PDF",
@@ -271,7 +274,7 @@
         "rustdesk/rustdesk@1.5.4",
         "rustdesk/rustdesk@1.5.5"
       ],
-      "etag": "\"3ee2322f3f3e1a61ce7d27b18aabc87765ee65dbcc2b70d02ebc5a9caca82e30\"",
+      "etag": "\"835f98b2dee8f9fb406b2041f82ba17ed10a10b59d4d6082ce179d45d4d75aec\"",
       "latest": {
         "repo": "rustdesk/rustdesk",
         "name": "RustDesk",
@@ -295,7 +298,7 @@
         "tailscale/tailscale@v1.106.6",
         "tailscale/tailscale@v1.106.7"
       ],
-      "etag": "\"3905d1263160ca716d78cb06d7222aff20e5ec175e9e11667a54348445b6458d\"",
+      "etag": "\"8c4a06458395e56bb12206f2fe1da2c6bc6df355936b6ff62c41803e9635fb11\"",
       "latest": {
         "repo": "tailscale/tailscale",
         "name": "Tailscale",
@@ -306,5 +309,5 @@
       }
     }
   },
-  "checked_at": "2026-12-29T22:46:28+08:00"
+  "checked_at": "2026-12-30T08:53:13+08:00"
 }
