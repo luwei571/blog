@@ -5,11 +5,13 @@
     ],
     "hubble": [
       "hubble:https://esahubble.org/images/heic2615a/",
-      "hubble:https://esahubble.org/images/potm2609/"
+      "hubble:https://esahubble.org/images/potm2609/",
+      "hubble:https://esahubble.org/images/sci26009a/"
     ],
     "eso": [
       "eso:https://www.eso.org/public/images/potw2652a/",
-      "eso:https://www.eso.org/public/images/potw2649a/"
+      "eso:https://www.eso.org/public/images/potw2649a/",
+      "eso:https://www.eso.org/public/images/potw2648a/"
     ],
     "cma": [
       "cma:130360"
@@ -22,6 +24,12 @@
     ],
     "commons_plant": [
       "commons:https://commons.wikimedia.org/wiki/File:Dipsacus_seedling.jpg"
+    ],
+    "met": [
+      "met:340047"
+    ],
+    "commons_animal": [
+      "commons:https://commons.wikimedia.org/wiki/File:Esponja_(Scalarispongia_scalaris),_%C4%8Airkewwa,_Malta,_Malta,_2021-08-24,_DD_31.jpg"
     ]
   },
   "videos": {
@@ -31,6 +39,9 @@
     ],
     "archive_video": [
       "archive:mavlid"
+    ],
+    "youtube": [
+      "youtube:3af5fzL9pCg"
     ]
   }
 }

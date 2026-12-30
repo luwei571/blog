@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T11:25:23+08:00",
-  "date": "2027-01-01",
+  "updated_at": "2026-12-30T11:28:06+08:00",
+  "date": "2026-12-31",
   "sources": {
     "apod": {
       "status": "skipped",
@@ -12,23 +12,19 @@
     },
     "hubble": {
       "status": "ok",
-      "message": "Galaxies in a cosmic house of mirrors -> /daily/wallpaper/2027-01-01/hubble-2027-01-01.jpg"
+      "message": "Neptune TOI-1130 b Analysis -> /daily/wallpaper/2026-12-31/hubble-2026-12-31.jpg"
     },
     "eso": {
       "status": "ok",
-      "message": "CaNaPy shoots for the stars -> /daily/wallpaper/2027-01-01/eso-2027-01-01.jpg"
+      "message": "Let there be (first) light -> /daily/wallpaper/2026-12-31/eso-2026-12-31.jpg"
     },
-    "aic": {
-      "status": "skipped",
-      "message": "图片下载失败: request failed for https://www.artic.edu/iiif/2/9b6f838e-5424-d030-2d2f-c9380830d631/full/1200,/0/default.jpg: HTTP 403: Forbidden"
-    },
-    "commons_plant": {
+    "met": {
       "status": "ok",
-      "message": "Dipsacus seedling -> /daily/wallpaper/2027-01-01/commons_plant-2027-01-01.jpg"
+      "message": "Landscape -> /daily/wallpaper/2026-12-31/met-2026-12-31.jpg"
     },
-    "loc": {
-      "status": "skipped",
-      "message": "Library of Congress 结果中没有可用图片"
+    "commons_animal": {
+      "status": "ok",
+      "message": "Esponja (Scalarispongia scalaris), Ċirkewwa, Malta, Malta, 2021-08-24, DD 31 -> /daily/wallpaper/2026-12-31/commons_animal-2026-12-31.jpg"
     }
   }
 }
