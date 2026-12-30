@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-30T13:39:32+08:00",
-  "date": "2026-02-28",
+  "updated_at": "2026-12-30T14:48:33+08:00",
+  "date": "2026-12-30",
   "sources": {
-    "youtube": {
+    "nasa_video": {
       "status": "skipped",
-      "message": "YouTube 频道 RSS 暂不可用"
+      "message": "already exists"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T13:39:30+08:00",
-  "date": "2026-02-28",
+  "updated_at": "2026-12-30T14:48:33+08:00",
+  "date": "2026-12-30",
   "sources": {
     "apod": {
       "status": "skipped",
@@ -8,35 +8,31 @@
     },
     "earth": {
       "status": "skipped",
-      "message": "没有新的未发布图片"
+      "message": "already exists"
     },
     "hubble": {
       "status": "skipped",
-      "message": "没有新的未发布图片"
+      "message": "already exists"
     },
     "eso": {
       "status": "skipped",
-      "message": "图片下载失败: unsupported image URL scheme: "
+      "message": "already exists"
     },
-    "met": {
-      "status": "ok",
-      "message": "Landscape -> /daily/wallpaper/2026-02-28/met-2026-02-28.jpg"
-    },
-    "smithsonian": {
-      "status": "ok",
-      "message": "Edward Penfield Self-Portrait -> /daily/wallpaper/2026-02-28/smithsonian-2026-02-28.jpg"
+    "cma": {
+      "status": "skipped",
+      "message": "already exists"
     },
     "commons_city": {
-      "status": "ok",
-      "message": "Salzburg Altstadt Panorama 20240728 Gold P -> /daily/wallpaper/2026-02-28/commons_city-2026-02-28.jpg"
+      "status": "skipped",
+      "message": "already exists"
     },
     "commons_architecture": {
-      "status": "ok",
-      "message": "Courtyard Zappeion Athens, Greece -> /daily/wallpaper/2026-02-28/commons_architecture-2026-02-28.jpg"
+      "status": "skipped",
+      "message": "already exists"
     },
-    "openverse": {
-      "status": "ok",
-      "message": "Landscape in Bavaria -> /daily/wallpaper/2026-02-28/openverse-2026-02-28.jpg"
+    "europeana": {
+      "status": "skipped",
+      "message": "already exists"
     }
   }
 }
