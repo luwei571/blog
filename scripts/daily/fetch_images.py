@@ -543,6 +543,8 @@ def fetch_commons_category(date_obj: datetime, date_str: str, source: ImageSourc
             return clean_text(item.get("value")) if isinstance(item, dict) else ""
 
         title = clean_text(page.get("title") or "").replace("File:", "") or "Wikimedia Commons"
+        title = re.sub(r"\.(jpe?g|png|webp|gif|tiff?)$", "", title, flags=re.I)
+        title = re.sub(r"\s*\(\d{5,}\)\s*$", "", title).strip() or "Wikimedia Commons"
         credit = meta("Artist") or meta("Credit") or "Wikimedia Commons 作者"
         license_name = meta("LicenseShortName") or "见原页面"
         license_url = meta("LicenseUrl")
