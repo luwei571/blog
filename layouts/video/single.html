@@ -16,7 +16,7 @@
         {{- if .embed_url -}}
         <iframe class="video-player" src="{{ .embed_url }}" title="{{ $.Params.display_title | default .title }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         {{- else if .video_url -}}
-        <video class="video-player" controls preload="none" playsinline{{ with .poster }} poster="{{ . | relURL }}"{{ end }}>
+        <video class="video-player" controls preload="none" playsinline{{ with .poster }} poster="{{ (partial "media/thumb.html" .) | relURL }}"{{ end }}>
           <source src="{{ .video_url }}" type="{{ .mime }}">
           您的浏览器不支持视频播放，请前往 <a href="{{ .page_url }}">{{ .name | default "原始来源" }}</a> 查看原视频。
         </video>

@@ -16,7 +16,7 @@
   <div class="today-grid">
     <article class="feature-card">
       <a class="feature-media" href="{{ $latestImage.RelPermalink }}" aria-label="查看图片：{{ $imageMeta.title }}">
-        {{- with $imageMeta.image -}}<img src="{{ . | relURL }}" alt="{{ $imageMeta.title }}" loading="lazy">{{- end -}}
+        {{- with $imageMeta.image -}}{{- $thumb := partial "media/thumb.html" . -}}<img src="{{ $thumb | relURL }}" alt="{{ $imageMeta.title }}" loading="lazy">{{- end -}}
         <span class="media-kind">最新图片</span>
       </a>
       <div class="feature-body">
@@ -27,7 +27,7 @@
     </article>
     <article class="feature-card">
       <a class="feature-media" href="{{ $latestVideo.RelPermalink }}" aria-label="查看视频：{{ $videoMeta.title }}">
-        {{- with $videoMeta.image -}}<img src="{{ . | relURL }}" alt="{{ $videoMeta.title }}" loading="lazy">{{- end -}}
+        {{- with $videoMeta.image -}}{{- $thumb := partial "media/thumb.html" . -}}<img src="{{ $thumb | relURL }}" alt="{{ $videoMeta.title }}" loading="lazy">{{- end -}}
         <span class="media-kind">最新视频</span>
         <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span>
       </a>

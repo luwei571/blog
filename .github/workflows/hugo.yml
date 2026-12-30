@@ -120,6 +120,11 @@ jobs:
         id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
+      - name: Generate cover thumbnails
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow
+          python3 scripts/daily/make_thumbs.py
+
       - name: Build with Hugo
         run: |
           hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"

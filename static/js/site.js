@@ -147,7 +147,18 @@
       const start = (currentPage - 1) * pageSize;
       const visible = new Set(filtered.slice(start, start + pageSize));
       cards.forEach((card) => {
-        card.hidden = !visible.has(card);
+        const show = visible.has(card);
+        card.hidden = !show;
+        if (!show) return;
+        card.querySelectorAll("img").forEach((img) => {
+          if (img.loading === "lazy") {
+            img.loading = "eager";
+            if (!img.complete && !img.currentSrc) {
+              const src = img.getAttribute("src");
+              if (src) img.setAttribute("src", src);
+            }
+          }
+        });
       });
       if (empty) empty.hidden = filtered.length !== 0;
       renderPager(totalPages, filtered.length);

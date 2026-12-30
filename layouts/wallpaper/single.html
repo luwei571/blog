@@ -13,7 +13,8 @@
   <div class="detail-grid">
     <figure class="detail-figure">
       {{- with $meta.image -}}
-      <img src="{{ . | relURL }}" alt="{{ $meta.title }}" loading="eager" decoding="async">
+      {{- $thumb := partial "media/thumb.html" . -}}
+      <img src="{{ $thumb | relURL }}" alt="{{ $meta.title }}" loading="eager" decoding="async">
       {{- end -}}
       <figcaption>{{ $meta.title }} · {{ .Date.Format "2006-01-02" }}</figcaption>
     </figure>
