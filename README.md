@@ -65,7 +65,7 @@ hugo --gc --minify --baseURL "https://blog.sceau.de/"
 
 - `hugo.toml`：站点标题、描述、菜单、分页、Cloudflare Web Analytics token。
 - `assets/css/site.css`：全站样式与响应式布局。
-- `static/js/site.js`：移动端导航和图片筛选交互。
+- `static/js/site.js`：移动端导航交互；图库筛选与分页由 Hugo 生成静态页面完成。
 - `layouts/`：自定义页面模板、媒体卡片、详情页与品牌组件。
 - `content/images/_index.md`、`content/videos/_index.md`、`content/collections/_index.md`：展示站入口页。
 - `content/daily/wallpaper/`、`content/daily/video/`：每日媒体内容。

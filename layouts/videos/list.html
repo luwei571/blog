@@ -1,5 +1,6 @@
 {{ define "main" }}
 {{- $items := (where site.RegularPages "Type" "video").ByDate.Reverse -}}
+{{- $paginator := .Paginate $items 12 -}}
 <section class="page-head container">
   <p class="eyebrow">VIDEOS / 视频</p>
   <h1>{{ .Title }}</h1>
@@ -7,9 +8,9 @@
   <div class="page-count">共 {{ len $items }} 段影像</div>
 </section>
 <section class="container gallery-section">
-  <div class="media-grid media-grid-videos" data-media-grid data-page-size="12">
-    {{- range $items -}}{{- partial "media/card.html" . -}}{{- end -}}
+  <div class="media-grid media-grid-videos">
+    {{- range $paginator.Pages -}}{{- partial "media/card.html" . -}}{{- end -}}
   </div>
-  <nav class="pagination" data-pagination aria-label="视频分页" hidden></nav>
+  {{- partial "pagination.html" (dict "paginator" $paginator "label" "视频分页") -}}
 </section>
 {{ end }}

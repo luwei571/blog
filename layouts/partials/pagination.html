@@ -1,0 +1,39 @@
+{{- $p := .paginator -}}
+{{- $label := .label | default "分页导航" -}}
+{{- if gt $p.TotalPages 1 -}}
+<nav class="pagination" aria-label="{{ $label }}">
+  {{- if $p.HasPrev -}}
+    <a class="pagination-link" href="{{ $p.Prev.URL }}" aria-label="上一页">上一页</a>
+  {{- else -}}
+    <span class="pagination-link is-disabled" aria-disabled="true">上一页</span>
+  {{- end -}}
+  {{- $prev := 0 -}}
+  {{- $current := $p.PageNumber -}}
+  {{- $total := $p.TotalPages -}}
+  {{- range $p.Pagers -}}
+    {{- $n := .PageNumber -}}
+    {{- $show := or (eq $n 1) (eq $n $total) (eq $n $current) (eq $n (sub $current 1)) (eq $n (add $current 1)) -}}
+    {{- if le $current 3 -}}
+      {{- if le $n 4 -}}{{- $show = true -}}{{- end -}}
+    {{- end -}}
+    {{- if ge $current (sub $total 2) -}}
+      {{- if ge $n (sub $total 3) -}}{{- $show = true -}}{{- end -}}
+    {{- end -}}
+    {{- if $show -}}
+      {{- if gt $n (add $prev 1) -}}<span class="pagination-ellipsis" aria-hidden="true">…</span>{{- end -}}
+      {{- if eq $n $current -}}
+        <span class="pagination-current" aria-current="page">{{ $n }}</span>
+      {{- else -}}
+        <a class="pagination-link" href="{{ .URL }}" aria-label="第 {{ $n }} 页">{{ $n }}</a>
+      {{- end -}}
+      {{- $prev = $n -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $p.HasNext -}}
+    <a class="pagination-link" href="{{ $p.Next.URL }}" aria-label="下一页">下一页</a>
+  {{- else -}}
+    <span class="pagination-link is-disabled" aria-disabled="true">下一页</span>
+  {{- end -}}
+  <span class="pagination-status">第 {{ $p.PageNumber }} / {{ $p.TotalPages }} 页 · 共 {{ $p.TotalNumberOfElements }} 项</span>
+</nav>
+{{- end -}}
