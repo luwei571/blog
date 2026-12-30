@@ -34,7 +34,7 @@
 - `scripts/daily/backfill.py`：补跑历史日期，`--end-date` 为排除端点。
 - `content/daily/`：生成的 Markdown 内容，支持 `display_title`、`display_category`、`display_desc` 覆盖展示文案；缺省时模板会自动清理来源标题并推断分类。
 - `data/daily/`、`static/daily/`：抓取状态、图片和视频封面。
-- `.github/workflows/hugo.yml`：每天 UTC 00:00（北京时间 08:00）自动抓取、提交、构建并部署；也支持手动触发 `date`、`only`（`wallpaper,images,video,videos`）、`force`、`backfill`。可选 Secrets：`SMITHSONIAN_API_KEY`、`EUROPEANA_API_KEY`、`NYPL_API_TOKEN`（NYPL 未设置时自动跳过）。
+- `.github/workflows/hugo.yml`：每 3 小时自动抓取、提交、构建并部署；也支持手动触发 `date`、`only`（`wallpaper,images,video,videos`）、`force`、`backfill`。补抓历史区间用 `date` 作为结束日期（不含）并设置 `backfill` 天数，例如 `date=2026-02-01`、`backfill=31` 即补抓 2026 年 1 月整月。可选 Secrets：`SMITHSONIAN_API_KEY`、`EUROPEANA_API_KEY`、`NYPL_API_TOKEN`（NYPL 未设置时自动跳过）。
 - 旧文字栏目模板和相关内容已移除；`scripts/daily/` 中的 Wikimedia POTD / MOTD 旧抓取脚本与多源脚本并存，由 `run_all.py` 统一调度。
 
 ## 本地开发

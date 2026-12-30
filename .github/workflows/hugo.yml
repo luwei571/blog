@@ -5,7 +5,7 @@ on:
     branches:
       - main
   schedule:
-    - cron: "0 0 * * *" # UTC 00:00 = Asia/Shanghai 08:00
+    - cron: "0 */3 * * *" # UTC every 3 hours = Asia/Shanghai 08:00, 11:00, 14:00, ...
   workflow_dispatch:
     inputs:
       payload:
@@ -26,7 +26,7 @@ on:
         type: boolean
         default: false
       backfill:
-        description: "Backfill N days before date (leave empty for normal run)"
+        description: "Backfill N days before date, e.g. date=2026-02-01 backfill=31 for Jan 2026"
         required: false
         type: string
 
@@ -40,7 +40,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90
     permissions:
       contents: write
     env:
