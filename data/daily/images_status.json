@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T11:28:06+08:00",
-  "date": "2026-12-31",
+  "updated_at": "2026-12-30T11:31:45+08:00",
+  "date": "2027-01-02",
   "sources": {
     "apod": {
       "status": "skipped",
@@ -12,19 +12,31 @@
     },
     "hubble": {
       "status": "ok",
-      "message": "Neptune TOI-1130 b Analysis -> /daily/wallpaper/2026-12-31/hubble-2026-12-31.jpg"
+      "message": "Cover page of the 2027 ESA/Hubble and ESA/Webb calendar -> /daily/wallpaper/2027-01-02/hubble-2027-01-02.jpg"
     },
     "eso": {
       "status": "ok",
-      "message": "Let there be (first) light -> /daily/wallpaper/2026-12-31/eso-2026-12-31.jpg"
+      "message": "Mira lives up to its name -> /daily/wallpaper/2027-01-02/eso-2027-01-02.jpg"
     },
     "met": {
       "status": "ok",
-      "message": "Landscape -> /daily/wallpaper/2026-12-31/met-2026-12-31.jpg"
+      "message": "Study for a Sculpture of Neptune -> /daily/wallpaper/2027-01-02/met-2027-01-02.jpg"
     },
-    "commons_animal": {
+    "smithsonian": {
       "status": "ok",
-      "message": "Esponja (Scalarispongia scalaris), Ċirkewwa, Malta, Malta, 2021-08-24, DD 31 -> /daily/wallpaper/2026-12-31/commons_animal-2026-12-31.jpg"
+      "message": "Standing Female Nude -> /daily/wallpaper/2027-01-02/smithsonian-2027-01-02.jpg"
+    },
+    "commons_city": {
+      "status": "skipped",
+      "message": "Commons 分类没有图片: Category:Featured pictures of places"
+    },
+    "commons_architecture": {
+      "status": "ok",
+      "message": "Myeongjeongjeon seen through the wooden Gate Hyehwamun at Changgyeonggung Palace -> /daily/wallpaper/2027-01-02/commons_architecture-2027-01-02.jpg"
+    },
+    "openverse": {
+      "status": "ok",
+      "message": "Plant -> /daily/wallpaper/2027-01-02/openverse-2027-01-02.jpg"
     }
   }
 }

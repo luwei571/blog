@@ -6,12 +6,14 @@
     "hubble": [
       "hubble:https://esahubble.org/images/heic2615a/",
       "hubble:https://esahubble.org/images/potm2609/",
-      "hubble:https://esahubble.org/images/sci26009a/"
+      "hubble:https://esahubble.org/images/sci26009a/",
+      "hubble:https://esahubble.org/images/sci26008a/"
     ],
     "eso": [
       "eso:https://www.eso.org/public/images/potw2652a/",
       "eso:https://www.eso.org/public/images/potw2649a/",
-      "eso:https://www.eso.org/public/images/potw2648a/"
+      "eso:https://www.eso.org/public/images/potw2648a/",
+      "eso:https://www.eso.org/public/images/potw2647a/"
     ],
     "cma": [
       "cma:130360"
@@ -20,16 +22,24 @@
       "europeana:/91619/SMVK_EM_objekt_1059045"
     ],
     "commons_architecture": [
-      "commons:https://commons.wikimedia.org/wiki/File:Luxembourg_City_Hall_(54540726309).jpg"
+      "commons:https://commons.wikimedia.org/wiki/File:Luxembourg_City_Hall_(54540726309).jpg",
+      "commons:https://commons.wikimedia.org/wiki/File:Myeongjeongjeon_seen_through_the_wooden_Gate_Hyehwamun_at_Changgyeonggung_Palace_in_Seoul.jpg"
     ],
     "commons_plant": [
       "commons:https://commons.wikimedia.org/wiki/File:Dipsacus_seedling.jpg"
     ],
     "met": [
-      "met:340047"
+      "met:340047",
+      "met:392307"
     ],
     "commons_animal": [
       "commons:https://commons.wikimedia.org/wiki/File:Esponja_(Scalarispongia_scalaris),_%C4%8Airkewwa,_Malta,_Malta,_2021-08-24,_DD_31.jpg"
+    ],
+    "smithsonian": [
+      "smithsonian:ld1-1643399857816-1643399861719-0"
+    ],
+    "openverse": [
+      "openverse:836f7e8f-4ffe-4c8a-8027-a3ac6df77abf"
     ]
   },
   "videos": {
@@ -41,7 +51,8 @@
       "archive:mavlid"
     ],
     "youtube": [
-      "youtube:3af5fzL9pCg"
+      "youtube:3af5fzL9pCg",
+      "youtube:rM0njdphTL8"
     ]
   }
 }
