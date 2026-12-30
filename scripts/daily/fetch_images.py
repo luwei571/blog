@@ -132,6 +132,12 @@ def _fetch_rss(date_obj: datetime, date_str: str, source: ImageSource, *, feed_u
             image_url = image_url.replace("/images/news/", "/images/screen/")
         link = (item.get("link") or item.get("guid") or "").strip()
         title = clean_text(item.get("title"))
+        if image_url.startswith("//"):
+            image_url = "https:" + image_url
+        elif image_url.startswith("http://"):
+            image_url = "https://" + image_url[len("http://"):]
+        if link.startswith("//"):
+            link = "https:" + link
         if not image_url or not link or not title:
             continue
         rows.append(
@@ -607,9 +613,9 @@ def fetch_loc(date_obj: datetime, date_str: str, source: ImageSource) -> list[di
         if isinstance(urls, str):
             urls = [urls]
         image_url = ""
-        for u in urls:
-            if isinstance(u, str) and re.search(r"\.(jpe?g|png)(\?|$)", u, flags=re.I):
-                image_url = u
+        for u in reversed(urls):
+            if isinstance(u, str) and re.search(r"\.(jpe?g|png)([?#]|$)", u, flags=re.I):
+                image_url = u.split("#", 1)[0]
                 break
         if not image_url:
             continue
