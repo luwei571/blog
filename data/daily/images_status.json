@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T11:31:45+08:00",
-  "date": "2027-01-02",
+  "updated_at": "2026-12-30T11:33:16+08:00",
+  "date": "2027-01-05",
   "sources": {
     "apod": {
       "status": "skipped",
@@ -12,31 +12,23 @@
     },
     "hubble": {
       "status": "ok",
-      "message": "Cover page of the 2027 ESA/Hubble and ESA/Webb calendar -> /daily/wallpaper/2027-01-02/hubble-2027-01-02.jpg"
+      "message": "A beacon of light in swirls of dust -> /daily/wallpaper/2027-01-05/hubble-2027-01-05.jpg"
     },
     "eso": {
-      "status": "ok",
-      "message": "Mira lives up to its name -> /daily/wallpaper/2027-01-02/eso-2027-01-02.jpg"
+      "status": "skipped",
+      "message": "图片下载失败: unsupported image URL scheme: "
     },
-    "met": {
+    "aic": {
       "status": "ok",
-      "message": "Study for a Sculpture of Neptune -> /daily/wallpaper/2027-01-02/met-2027-01-02.jpg"
+      "message": "Stack of Wheat (Thaw, Sunset) -> /daily/wallpaper/2027-01-05/aic-2027-01-05.jpg"
     },
     "smithsonian": {
       "status": "ok",
-      "message": "Standing Female Nude -> /daily/wallpaper/2027-01-02/smithsonian-2027-01-02.jpg"
+      "message": "Mrs. George S. Brown (Harriet Eaton) -> /daily/wallpaper/2027-01-05/smithsonian-2027-01-05.jpg"
     },
-    "commons_city": {
-      "status": "skipped",
-      "message": "Commons 分类没有图片: Category:Featured pictures of places"
-    },
-    "commons_architecture": {
+    "commons_plant": {
       "status": "ok",
-      "message": "Myeongjeongjeon seen through the wooden Gate Hyehwamun at Changgyeonggung Palace -> /daily/wallpaper/2027-01-02/commons_architecture-2027-01-02.jpg"
-    },
-    "openverse": {
-      "status": "ok",
-      "message": "Plant -> /daily/wallpaper/2027-01-02/openverse-2027-01-02.jpg"
+      "message": "Uitlopende knoppen van een esdoorn (Acer platanoides). 12-04-2026 (d.j.b.) -> /daily/wallpaper/2027-01-05/commons_plant-2027-01-05.jpg"
     }
   }
 }

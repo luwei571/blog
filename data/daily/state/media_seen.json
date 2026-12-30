@@ -7,7 +7,8 @@
       "hubble:https://esahubble.org/images/heic2615a/",
       "hubble:https://esahubble.org/images/potm2609/",
       "hubble:https://esahubble.org/images/sci26009a/",
-      "hubble:https://esahubble.org/images/sci26008a/"
+      "hubble:https://esahubble.org/images/sci26008a/",
+      "hubble:https://esahubble.org/images/sci26007a/"
     ],
     "eso": [
       "eso:https://www.eso.org/public/images/potw2652a/",
@@ -26,7 +27,8 @@
       "commons:https://commons.wikimedia.org/wiki/File:Myeongjeongjeon_seen_through_the_wooden_Gate_Hyehwamun_at_Changgyeonggung_Palace_in_Seoul.jpg"
     ],
     "commons_plant": [
-      "commons:https://commons.wikimedia.org/wiki/File:Dipsacus_seedling.jpg"
+      "commons:https://commons.wikimedia.org/wiki/File:Dipsacus_seedling.jpg",
+      "commons:https://commons.wikimedia.org/wiki/File:Uitlopende_knoppen_van_een_esdoorn_(Acer_platanoides)._12-04-2026_(d.j.b.).jpg"
     ],
     "met": [
       "met:340047",
@@ -36,10 +38,14 @@
       "commons:https://commons.wikimedia.org/wiki/File:Esponja_(Scalarispongia_scalaris),_%C4%8Airkewwa,_Malta,_Malta,_2021-08-24,_DD_31.jpg"
     ],
     "smithsonian": [
-      "smithsonian:ld1-1643399857816-1643399861719-0"
+      "smithsonian:ld1-1643399857816-1643399861719-0",
+      "smithsonian:ld1-1643381040022-1643381053730-0"
     ],
     "openverse": [
       "openverse:836f7e8f-4ffe-4c8a-8027-a3ac6df77abf"
+    ],
+    "aic": [
+      "aic:100191"
     ]
   },
   "videos": {
