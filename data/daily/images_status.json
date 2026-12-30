@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T11:18:25+08:00",
+  "updated_at": "2026-12-30T11:21:51+08:00",
   "date": "2026-12-30",
   "sources": {
     "apod": {
@@ -23,12 +23,12 @@
       "message": "already exists"
     },
     "commons_city": {
-      "status": "error",
-      "message": "request failed for https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=categorymembers&gcmtitle=Category%3AFeatured+pictures+of+places&gcmtype=file&gcmsort=timestamp&gcmdir=desc&gcmlimit=30&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=1600: <urlopen error _ssl.c:1015: The handshake operation timed out>"
+      "status": "skipped",
+      "message": "Commons 分类没有图片: Category:Featured pictures of places"
     },
     "commons_architecture": {
-      "status": "error",
-      "message": "request failed for https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=categorymembers&gcmtitle=Category%3AFeatured+pictures+of+architecture&gcmtype=file&gcmsort=timestamp&gcmdir=desc&gcmlimit=30&prop=imageinfo&iiprop=url%7Cmime%7Cextmetadata&iiurlwidth=1600: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+      "status": "ok",
+      "message": "Luxembourg City Hall (54540726309).jpg -> /daily/wallpaper/2026-12-30/commons_architecture-2026-12-30.jpg"
     },
     "europeana": {
       "status": "skipped",
