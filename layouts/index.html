@@ -1,0 +1,130 @@
+{{ define "main" }}
+{{- $wallpapers := (where site.RegularPages "Type" "wallpaper").ByDate.Reverse -}}
+{{- $videos := (where site.RegularPages "Type" "video").ByDate.Reverse -}}
+{{- $hero := index $wallpapers 0 -}}
+{{- range first 1 (where $wallpapers "Params.featured" true) -}}{{- $hero = . -}}{{- end -}}
+{{- $heroMeta := partial "media/meta.html" $hero -}}
+{{- $latestImage := index $wallpapers 0 -}}
+{{- $latestVideo := index $videos 0 -}}
+{{- $imageMeta := partial "media/meta.html" $latestImage -}}
+{{- $videoMeta := partial "media/meta.html" $latestVideo -}}
+{{- $all := sort (union $wallpapers $videos) "Date" "desc" -}}
+{{- $latest := slice -}}
+{{- range $all -}}
+  {{- if and (ne .RelPermalink $hero.RelPermalink) (ne .RelPermalink $latestImage.RelPermalink) (ne .RelPermalink $latestVideo.RelPermalink) -}}
+    {{- if lt (len $latest) 8 -}}{{- $latest = $latest | append . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $nature := slice -}}
+{{- $city := slice -}}
+{{- $art := slice -}}
+{{- range $wallpapers -}}
+  {{- $m := partial "media/meta.html" . -}}
+  {{- if in (slice "自然" "动物" "植物") $m.category -}}{{- $nature = $nature | append . -}}{{- end -}}
+  {{- if in (slice "城市" "建筑") $m.category -}}{{- $city = $city | append . -}}{{- end -}}
+  {{- if eq $m.category "艺术" -}}{{- $art = $art | append . -}}{{- end -}}
+{{- end -}}
+
+<section class="hero container">
+  <div class="hero-frame">
+    {{- with $heroMeta.image -}}
+    <img class="hero-media" src="{{ . | relURL }}" alt="{{ $heroMeta.title }}" fetchpriority="high">
+    {{- end -}}
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-badge"><span class="status-dot"></span>今日精选 · {{ $hero.Date.Format "2006-01-02" }}</div>
+    <div class="hero-card">
+      <p class="eyebrow">EDITOR'S PICK / 片刻</p>
+      <h1>记录世界的片刻</h1>
+      <p class="hero-lead">在雪山、旷野与日常之间，收藏一帧安静的图像，一段值得停留的影像。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ "/images/" | relURL }}">探索影像
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="{{ $hero.RelPermalink }}">查看今日图片</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>{{ len $wallpapers }}</strong><span>幅图片</span></div>
+        <div><strong>{{ len $videos }}</strong><span>段影像</span></div>
+        <div><strong>每日</strong><span>08:00 更新</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">TODAY / 今日</p>
+      <h2>今日精选</h2>
+    </div>
+    <a class="section-link" href="{{ "/daily/" | relURL }}">查看每日 <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="today-grid">
+    <article class="feature-card">
+      <a class="feature-media" href="{{ $latestImage.RelPermalink }}" aria-label="查看图片：{{ $imageMeta.title }}">
+        {{- with $imageMeta.image -}}<img src="{{ . | relURL }}" alt="{{ $imageMeta.title }}" loading="lazy" decoding="async">{{- end -}}
+        <span class="media-kind">今日图片</span>
+      </a>
+      <div class="feature-body">
+        <div class="media-card-meta"><span>{{ $imageMeta.category }}</span><time datetime="{{ $latestImage.Date.Format "2006-01-02" }}">{{ $latestImage.Date.Format "2006-01-02" }}</time></div>
+        <h3><a href="{{ $latestImage.RelPermalink }}">{{ $imageMeta.title }}</a></h3>
+        <p>{{ $imageMeta.description }}</p>
+      </div>
+    </article>
+    <article class="feature-card">
+      <a class="feature-media" href="{{ $latestVideo.RelPermalink }}" aria-label="查看视频：{{ $videoMeta.title }}">
+        {{- with $videoMeta.image -}}<img src="{{ . | relURL }}" alt="{{ $videoMeta.title }}" loading="lazy" decoding="async">{{- end -}}
+        <span class="media-kind">今日视频</span>
+        <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span>
+      </a>
+      <div class="feature-body">
+        <div class="media-card-meta"><span>{{ $videoMeta.category }}</span><time datetime="{{ $latestVideo.Date.Format "2006-01-02" }}">{{ $latestVideo.Date.Format "2006-01-02" }}</time></div>
+        <h3><a href="{{ $latestVideo.RelPermalink }}">{{ $videoMeta.title }}</a></h3>
+        <p>{{ $videoMeta.description }}</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+{{- if $latest -}}
+<section class="section container">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">LATEST / 新近</p>
+      <h2>最新影像</h2>
+    </div>
+    <a class="section-link" href="{{ "/collections/" | relURL }}">按合集浏览 <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="media-grid">
+    {{- range $latest -}}{{- partial "media/card.html" . -}}{{- end -}}
+  </div>
+</section>
+{{- end -}}
+
+<section class="section container">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">COLLECTIONS / 合集</p>
+      <h2>按主题观看</h2>
+    </div>
+    <a class="section-link" href="{{ "/collections/" | relURL }}">全部合集 <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="collection-grid">
+    <a class="collection-card" href="{{ "/collections/#nature" | relURL }}">
+      {{- with $nature -}}{{- with index . 0 -}}{{- $m := partial "media/meta.html" . -}}{{- with $m.image -}}<img src="{{ . | relURL }}" alt="" loading="lazy">{{- end -}}{{- end -}}{{- end -}}
+      <span class="collection-shade" aria-hidden="true"></span>
+      <span class="collection-copy"><small>01 / NATURE</small><strong>自然与生灵</strong><span>{{ len $nature }} 幅图片</span></span>
+    </a>
+    <a class="collection-card" href="{{ "/collections/#city" | relURL }}">
+      {{- with $city -}}{{- with index . 0 -}}{{- $m := partial "media/meta.html" . -}}{{- with $m.image -}}<img src="{{ . | relURL }}" alt="" loading="lazy">{{- end -}}{{- end -}}{{- end -}}
+      <span class="collection-shade" aria-hidden="true"></span>
+      <span class="collection-copy"><small>02 / CITY</small><strong>城市与建筑</strong><span>{{ len $city }} 幅图片</span></span>
+    </a>
+    <a class="collection-card" href="{{ "/collections/#motion" | relURL }}">
+      {{- with $videos -}}{{- with index . 0 -}}{{- $m := partial "media/meta.html" . -}}{{- with $m.image -}}<img src="{{ . | relURL }}" alt="" loading="lazy">{{- end -}}{{- end -}}{{- end -}}
+      <span class="collection-shade" aria-hidden="true"></span>
+      <span class="collection-copy"><small>03 / MOTION</small><strong>影与动</strong><span>{{ len $videos }} 段影像</span></span>
+    </a>
+  </div>
+</section>
+{{ end }}

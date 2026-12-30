@@ -1,0 +1,27 @@
+{{- $p := . -}}
+{{- $meta := partial "media/meta.html" $p -}}
+<article class="media-card" data-category="{{ $meta.category }}" data-media-type="{{ $meta.type }}">
+  <a class="media-card-media" href="{{ $p.RelPermalink }}" aria-label="查看{{ $meta.kind }}：{{ $meta.title }}">
+    {{- with $meta.image -}}
+    <img src="{{ . | relURL }}" alt="{{ $meta.title }}" loading="lazy" decoding="async">
+    {{- else -}}
+    <span class="media-placeholder" aria-hidden="true"></span>
+    {{- end -}}
+    <span class="media-kind">{{ if eq $meta.type "video" }}视频{{ else }}图片{{ end }}</span>
+    {{- if eq $meta.type "video" -}}
+    <span class="play-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg>
+    </span>
+    {{- end -}}
+  </a>
+  <div class="media-card-body">
+    <div class="media-card-meta">
+      <span>{{ $meta.category }}</span>
+      <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006-01-02" }}</time>
+    </div>
+    <h3><a href="{{ $p.RelPermalink }}">{{ $meta.title }}</a></h3>
+    {{- with $meta.description -}}
+    <p>{{ . | plainify | truncate 46 }}</p>
+    {{- end -}}
+  </div>
+</article>

@@ -1,35 +1,48 @@
-{{- define "main" }}
-<article class="post-single daily-single">
-  <header class="post-header">
-    {{- partial "breadcrumbs.html" . }}
-    <h1 class="post-title">{{ .Title }}</h1>
-    {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
-    <div class="post-meta"><span>{{ .Date.Format "2006-01-02" }}</span></div>
-  </header>
-
-  {{- partial "daily/section-nav.html" . }}
-
-  <div class="daily-wallpaper-list">
-    {{- range .Params.sources }}
-    <section class="daily-wallpaper-item">
-      <div class="daily-wallpaper-head">
-        <h2>{{ .name }}{{ with .title }} · {{ . }}{{ end }}</h2>
-        {{- with .link }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">查看来源</a>{{ end }}
+{{ define "main" }}
+{{- $meta := partial "media/meta.html" . -}}
+{{- $related := slice -}}
+{{- range (where site.RegularPages "Type" "wallpaper").ByDate.Reverse -}}
+  {{- if and (ne .RelPermalink $.RelPermalink) (lt (len $related) 4) -}}{{- $related = $related | append . -}}{{- end -}}
+{{- end -}}
+<article class="detail-shell container">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="{{ "/" | relURL }}">首页</a><span aria-hidden="true">/</span>
+    <a href="{{ "/images/" | relURL }}">图片</a><span aria-hidden="true">/</span>
+    <span aria-current="page">{{ $meta.title }}</span>
+  </nav>
+  <div class="detail-grid">
+    <figure class="detail-figure">
+      {{- with $meta.image -}}
+      <img src="{{ . | relURL }}" alt="{{ $meta.title }}" loading="eager" decoding="async">
+      {{- end -}}
+      <figcaption>{{ $meta.title }} · {{ .Date.Format "2006-01-02" }}</figcaption>
+    </figure>
+    <aside class="detail-info">
+      <p class="eyebrow">IMAGE / {{ $meta.category }}</p>
+      <h1>{{ $meta.title }}</h1>
+      <p class="detail-lead">{{ $meta.description }}</p>
+      <dl class="meta-list">
+        <div><dt>日期</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></dd></div>
+        <div><dt>来源</dt><dd>{{ $meta.source }}</dd></div>
+        <div><dt>作者</dt><dd>{{ $meta.credit }}</dd></div>
+        <div><dt>许可</dt><dd>{{ $meta.license }}</dd></div>
+      </dl>
+      <div class="detail-actions">
+        {{- with $meta.link -}}<a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">查看原始页面</a>{{- end -}}
+        {{- with $meta.image -}}<a class="btn btn-ghost" href="{{ . | relURL }}" target="_blank" rel="noopener">查看原图</a>{{- end -}}
       </div>
-      {{- with .image }}
-      <figure class="daily-wallpaper-figure">
-        <img src="{{ . | relURL }}" alt="{{ $.Title }}" loading="lazy">
-      </figure>
-      {{- end }}
-      {{- with .description }}<p class="daily-wallpaper-desc">{{ . }}</p>{{ end }}
-      <p class="daily-attribution">
-        {{- with .credit }}作者 / 版权：{{ . }}{{ end }}
-        {{- with .license }} · 许可：{{ . }}{{ end }}
-      </p>
-    </section>
-    {{- end }}
+    </aside>
   </div>
-
-  <p class="daily-source-note">数据来自 Wikimedia Commons、NASA APOD、Bing 等公开来源，图片版权与署名以各来源页面为准。</p>
+  {{- if $related -}}
+  <section class="related-section">
+    <div class="section-head">
+      <div><p class="eyebrow">MORE IMAGES</p><h2>继续浏览</h2></div>
+      <a class="section-link" href="{{ "/images/" | relURL }}">全部图片 <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="media-grid">
+      {{- range $related -}}{{- partial "media/card.html" . -}}{{- end -}}
+    </div>
+  </section>
+  {{- end -}}
 </article>
-{{- end }}
+{{ end }}

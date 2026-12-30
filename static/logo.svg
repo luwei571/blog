@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 96" role="img" aria-label="片刻 PIANKE">
+  <g fill="#101828">
+    <g fill="none" stroke="#101828" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M28 14v69"/>
+      <path d="M52 23L30 85"/>
+      <path d="M9 72h76"/>
+      <path d="M57 43l17 11.5L57 66z" fill="#101828" stroke-width="3.8"/>
+    </g>
+    <text x="112" y="57" font-family="'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif" font-size="38" font-weight="650" letter-spacing="6">片刻</text>
+    <text x="114" y="78" font-family="Inter,'Helvetica Neue',Arial,sans-serif" font-size="11" font-weight="600" letter-spacing="6.4">PIANKE</text>
+    <circle cx="252" cy="74" r="2.6" fill="#3F6AD8"/>
+  </g>
+</svg>

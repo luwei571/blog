@@ -1,28 +1,54 @@
-{{- define "main" }}
-<article class="post-single daily-single">
-  <header class="post-header">
-    {{- partial "breadcrumbs.html" . }}
-    <h1 class="post-title">{{ .Title }}</h1>
-    {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
-    <div class="post-meta"><span>{{ .Date.Format "2006-01-02" }}</span></div>
-  </header>
-
-  {{- partial "daily/section-nav.html" . }}
-
-  {{- with .Params.video }}
-  <section class="daily-panel video-panel">
-    <h2>{{ .title }}</h2>
-    {{- if .video_url }}
-    <video class="video-player" controls preload="none" playsinline{{ with .poster }} poster="{{ . | relURL }}"{{ end }}>
-      <source src="{{ .video_url }}" type="{{ .mime }}">
-      您的浏览器不支持视频播放，请前往 <a href="{{ .page_url }}">Wikimedia Commons</a> 查看原视频。
-    </video>
-    {{- end }}
-    <p class="daily-muted">来源：{{ .name }} · {{ .mime }} · 许可：{{ .license }}</p>
-    {{- with .description }}<p>{{ . }}</p>{{ end }}
-    <p class="daily-muted">作者/版权：{{ .credit }}{{ with .size_mb }} · 原文件约 {{ . }} MB{{ end }}</p>
-    <p><a href="{{ .page_url }}" target="_blank" rel="noopener">在 Wikimedia Commons 查看原文件与许可</a></p>
+{{ define "main" }}
+{{- $meta := partial "media/meta.html" . -}}
+{{- $related := slice -}}
+{{- range (where site.RegularPages "Type" "video").ByDate.Reverse -}}
+  {{- if and (ne .RelPermalink $.RelPermalink) (lt (len $related) 4) -}}{{- $related = $related | append . -}}{{- end -}}
+{{- end -}}
+<article class="detail-shell container">
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href="{{ "/" | relURL }}">首页</a><span aria-hidden="true">/</span>
+    <a href="{{ "/videos/" | relURL }}">视频</a><span aria-hidden="true">/</span>
+    <span aria-current="page">{{ $meta.title }}</span>
+  </nav>
+  <div class="detail-grid">
+    <figure class="detail-figure detail-figure-video">
+      {{- with .Params.video -}}
+        {{- if .video_url -}}
+        <video class="video-player" controls preload="none" playsinline{{ with .poster }} poster="{{ . | relURL }}"{{ end }}>
+          <source src="{{ .video_url }}" type="{{ .mime }}">
+          您的浏览器不支持视频播放，请前往 <a href="{{ .page_url }}">Wikimedia Commons</a> 查看原视频。
+        </video>
+        {{- end -}}
+      {{- end -}}
+      <figcaption>{{ $meta.title }} · {{ .Date.Format "2006-01-02" }}</figcaption>
+    </figure>
+    <aside class="detail-info">
+      <p class="eyebrow">VIDEO / {{ $meta.category }}</p>
+      <h1>{{ $meta.title }}</h1>
+      <p class="detail-lead">{{ $meta.description }}</p>
+      <dl class="meta-list">
+        <div><dt>日期</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></dd></div>
+        <div><dt>来源</dt><dd>{{ $meta.source }}</dd></div>
+        <div><dt>作者</dt><dd>{{ $meta.credit }}</dd></div>
+        <div><dt>许可</dt><dd>{{ $meta.license }}</dd></div>
+        {{- with .Params.video -}}{{- with .size_mb }}<div><dt>原文件</dt><dd>约 {{ . }} MB</dd></div>{{- end -}}{{- end -}}
+      </dl>
+      <div class="detail-actions">
+        {{- with $meta.link -}}<a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">查看原始页面</a>{{- end -}}
+      </div>
+      <p class="detail-note">视频播放源来自 Wikimedia Commons 转码文件，需联网播放。</p>
+    </aside>
+  </div>
+  {{- if $related -}}
+  <section class="related-section">
+    <div class="section-head">
+      <div><p class="eyebrow">MORE VIDEOS</p><h2>继续观看</h2></div>
+      <a class="section-link" href="{{ "/videos/" | relURL }}">全部视频 <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="media-grid media-grid-videos">
+      {{- range $related -}}{{- partial "media/card.html" . -}}{{- end -}}
+    </div>
   </section>
-  {{- end }}
+  {{- end -}}
 </article>
-{{- end }}
+{{ end }}

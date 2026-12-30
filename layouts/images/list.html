@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- $items := (where site.RegularPages "Type" "wallpaper").ByDate.Reverse -}}
+<section class="page-head container">
+  <p class="eyebrow">IMAGES / 图片</p>
+  <h1>{{ .Title }}</h1>
+  <p class="page-lead">{{ .Description }}</p>
+  <div class="page-count">共 {{ len $items }} 幅图片</div>
+</section>
+<section class="container gallery-section">
+  <div class="filter-bar" role="group" aria-label="按主题筛选图片">
+    <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">全部</button>
+    <button type="button" class="filter-pill" data-filter="动物" aria-pressed="false">动物</button>
+    <button type="button" class="filter-pill" data-filter="植物" aria-pressed="false">植物</button>
+    <button type="button" class="filter-pill" data-filter="艺术" aria-pressed="false">艺术</button>
+    <button type="button" class="filter-pill" data-filter="城市" aria-pressed="false">城市</button>
+    <button type="button" class="filter-pill" data-filter="建筑" aria-pressed="false">建筑</button>
+  </div>
+  <div class="media-grid" id="media-grid" data-media-grid>
+    {{- range $items -}}{{- partial "media/card.html" . -}}{{- end -}}
+  </div>
+  <p class="empty-state" data-empty hidden>这个分类下暂时还没有图片。</p>
+</section>
+{{ end }}

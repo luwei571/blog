@@ -1,0 +1,58 @@
+{{ define "main" }}
+{{- $wallpapers := (where site.RegularPages "Type" "wallpaper").ByDate.Reverse -}}
+{{- $videos := (where site.RegularPages "Type" "video").ByDate.Reverse -}}
+{{- $nature := slice -}}
+{{- $city := slice -}}
+{{- $art := slice -}}
+{{- range $wallpapers -}}
+  {{- $m := partial "media/meta.html" . -}}
+  {{- if in (slice "自然" "动物" "植物") $m.category -}}{{- $nature = $nature | append . -}}{{- end -}}
+  {{- if in (slice "城市" "建筑") $m.category -}}{{- $city = $city | append . -}}{{- end -}}
+  {{- if eq $m.category "艺术" -}}{{- $art = $art | append . -}}{{- end -}}
+{{- end -}}
+<section class="page-head container">
+  <p class="eyebrow">COLLECTIONS / 合集</p>
+  <h1>{{ .Title }}</h1>
+  <p class="page-lead">{{ .Description }}</p>
+</section>
+<div class="container collections-page">
+  {{- if $nature -}}
+  <section class="collection-section" id="nature">
+    <div class="section-head">
+      <div><p class="eyebrow">01 / NATURE</p><h2>自然与生灵</h2><p class="section-desc">雪线、花园、花朵与动物，来自自然界的安静肖像。</p></div>
+      <span class="section-count">{{ len $nature }} 幅</span>
+    </div>
+    <div class="media-grid">{{- range first 4 $nature -}}{{- partial "media/card.html" . -}}{{- end -}}</div>
+    {{- if gt (len $nature) 4 }}<div class="collection-more"><a class="btn btn-ghost" href="{{ "/images/" | relURL }}">查看全部图片 <span aria-hidden="true">→</span></a></div>{{- end -}}
+  </section>
+  {{- end -}}
+  {{- if $city -}}
+  <section class="collection-section" id="city">
+    <div class="section-head">
+      <div><p class="eyebrow">02 / CITY</p><h2>城市与建筑</h2><p class="section-desc">街灯、温室与建筑细节，构成城市生活的尺度。</p></div>
+      <span class="section-count">{{ len $city }} 幅</span>
+    </div>
+    <div class="media-grid">{{- range first 4 $city -}}{{- partial "media/card.html" . -}}{{- end -}}</div>
+  </section>
+  {{- end -}}
+  {{- if $art -}}
+  <section class="collection-section" id="art">
+    <div class="section-head">
+      <div><p class="eyebrow">03 / ART</p><h2>艺术与人文</h2><p class="section-desc">绘画与彩色玻璃里的叙事，时间留下的细节。</p></div>
+      <span class="section-count">{{ len $art }} 幅</span>
+    </div>
+    <div class="media-grid">{{- range first 4 $art -}}{{- partial "media/card.html" . -}}{{- end -}}</div>
+  </section>
+  {{- end -}}
+  {{- if $videos -}}
+  <section class="collection-section" id="motion">
+    <div class="section-head">
+      <div><p class="eyebrow">04 / MOTION</p><h2>影与动</h2><p class="section-desc">建筑、市集、动画与自然，被时间记录下来的一段段影像。</p></div>
+      <span class="section-count">{{ len $videos }} 段</span>
+    </div>
+    <div class="media-grid media-grid-videos">{{- range first 4 $videos -}}{{- partial "media/card.html" . -}}{{- end -}}</div>
+    <div class="collection-more"><a class="btn btn-ghost" href="{{ "/videos/" | relURL }}">查看全部视频 <span aria-hidden="true">→</span></a></div>
+  </section>
+  {{- end -}}
+</div>
+{{ end }}

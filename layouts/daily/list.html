@@ -1,36 +1,50 @@
-{{- define "main" }}
-<div class="daily-shell">
-  <header class="page-header">
-    {{- partial "breadcrumbs.html" . }}
-    <h1>{{ .Title }}</h1>
-    {{- with .Description }}
-    <div class="post-description">{{ . }}</div>
-    {{- end }}
-  </header>
-
-  {{- partial "daily/section-nav.html" . }}
-
-  {{- with .Content }}
-  <div class="post-content">{{ . }}</div>
-  {{- end }}
-
-  <div class="daily-hub-grid">
-    {{- range .Sections }}
-    <article class="daily-hub-card">
-      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-      {{- with .Description }}<p>{{ . }}</p>{{ end }}
-      <p class="daily-muted">共 {{ len .RegularPages }} 篇更新</p>
-      {{- with .RegularPages }}
-        {{- with index . 0 }}
-        <p class="daily-latest"><a href="{{ .RelPermalink }}">最新：{{ .Title }}</a></p>
-        {{- end }}
-      {{- end }}
+{{ define "main" }}
+{{- $wallpapers := (where site.RegularPages "Type" "wallpaper").ByDate.Reverse -}}
+{{- $videos := (where site.RegularPages "Type" "video").ByDate.Reverse -}}
+{{- $latestImage := index $wallpapers 0 -}}
+{{- $latestVideo := index $videos 0 -}}
+{{- $imageMeta := partial "media/meta.html" $latestImage -}}
+{{- $videoMeta := partial "media/meta.html" $latestVideo -}}
+{{- $all := sort (union $wallpapers $videos) "Date" "desc" -}}
+<section class="page-head container">
+  <p class="eyebrow">DAILY / 每日</p>
+  <h1>{{ .Title }}</h1>
+  <p class="page-lead">{{ .Description }}</p>
+  <div class="page-count">共 {{ len $all }} 条影像更新</div>
+</section>
+<section class="section container">
+  <div class="today-grid">
+    <article class="feature-card">
+      <a class="feature-media" href="{{ $latestImage.RelPermalink }}" aria-label="查看图片：{{ $imageMeta.title }}">
+        {{- with $imageMeta.image -}}<img src="{{ . | relURL }}" alt="{{ $imageMeta.title }}" loading="lazy">{{- end -}}
+        <span class="media-kind">最新图片</span>
+      </a>
+      <div class="feature-body">
+        <div class="media-card-meta"><span>{{ $imageMeta.category }}</span><time datetime="{{ $latestImage.Date.Format "2006-01-02" }}">{{ $latestImage.Date.Format "2006-01-02" }}</time></div>
+        <h3><a href="{{ $latestImage.RelPermalink }}">{{ $imageMeta.title }}</a></h3>
+        <p>{{ $imageMeta.description }}</p>
+      </div>
     </article>
-    {{- end }}
+    <article class="feature-card">
+      <a class="feature-media" href="{{ $latestVideo.RelPermalink }}" aria-label="查看视频：{{ $videoMeta.title }}">
+        {{- with $videoMeta.image -}}<img src="{{ . | relURL }}" alt="{{ $videoMeta.title }}" loading="lazy">{{- end -}}
+        <span class="media-kind">最新视频</span>
+        <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor"/></svg></span>
+      </a>
+      <div class="feature-body">
+        <div class="media-card-meta"><span>{{ $videoMeta.category }}</span><time datetime="{{ $latestVideo.Date.Format "2006-01-02" }}">{{ $latestVideo.Date.Format "2006-01-02" }}</time></div>
+        <h3><a href="{{ $latestVideo.RelPermalink }}">{{ $videoMeta.title }}</a></h3>
+        <p>{{ $videoMeta.description }}</p>
+      </div>
+    </article>
   </div>
-
-  {{- with site.Data.daily.status }}
-  <p class="daily-muted">最近抓取时间：{{ .updated_at }}</p>
-  {{- end }}
-</div>
-{{- end }}
+</section>
+<section class="section container">
+  <div class="section-head">
+    <div><p class="eyebrow">TIMELINE / 时间线</p><h2>最近更新</h2></div>
+  </div>
+  <div class="media-grid">
+    {{- range $all -}}{{- partial "media/card.html" . -}}{{- end -}}
+  </div>
+</section>
+{{ end }}

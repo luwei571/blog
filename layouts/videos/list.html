@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{- $items := (where site.RegularPages "Type" "video").ByDate.Reverse -}}
+<section class="page-head container">
+  <p class="eyebrow">VIDEOS / 视频</p>
+  <h1>{{ .Title }}</h1>
+  <p class="page-lead">{{ .Description }}</p>
+  <div class="page-count">共 {{ len $items }} 段影像</div>
+</section>
+<section class="container gallery-section">
+  <div class="media-grid media-grid-videos">
+    {{- range $items -}}{{- partial "media/card.html" . -}}{{- end -}}
+  </div>
+</section>
+{{ end }}

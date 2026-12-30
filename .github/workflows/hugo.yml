@@ -17,7 +17,7 @@ on:
         required: false
         type: string
       only:
-        description: "Comma-separated modules: wallpaper,video,today,releases,markets"
+        description: "Comma-separated modules: wallpaper,video"
         required: false
         type: string
       force:

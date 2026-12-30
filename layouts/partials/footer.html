@@ -1,0 +1,28 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand-footer" href="{{ "/" | relURL }}" aria-label="片刻 PIANKE 首页">
+        {{ partial "logo.html" . }}
+      </a>
+      <p>记录世界的影像与瞬间。<br>一帧图片，一段影像，一个片刻。</p>
+    </div>
+    <div class="footer-col">
+      <h3>浏览</h3>
+      <a href="{{ "/images/" | relURL }}">图片</a>
+      <a href="{{ "/videos/" | relURL }}">视频</a>
+      <a href="{{ "/collections/" | relURL }}">合集</a>
+      <a href="{{ "/daily/" | relURL }}">每日</a>
+    </div>
+    <div class="footer-col">
+      <h3>关于</h3>
+      <a href="{{ "/about/" | relURL }}">关于片刻</a>
+      <a href="{{ "/posts/" | relURL }}">旧博客归档</a>
+      <a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="{{ "index.xml" | relURL }}">RSS 订阅</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {{ now.Year }} 片刻 PIANKE</p>
+    <p>图片与影像版权归原作者所有，许可与出处以来源页面为准。</p>
+  </div>
+</footer>

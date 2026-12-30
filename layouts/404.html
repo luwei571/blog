@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="not-found container">
+  <p class="eyebrow">404 / LOST FRAME</p>
+  <h1>这一帧走丢了</h1>
+  <p>你访问的页面不存在，也许它已经被重新剪辑。</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ "/" | relURL }}">回到首页</a>
+    <a class="btn btn-ghost" href="{{ "/images/" | relURL }}">浏览图片</a>
+  </div>
+</section>
+{{ end }}

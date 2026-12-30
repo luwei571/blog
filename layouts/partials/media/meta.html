@@ -1,0 +1,80 @@
+{{- $p := . -}}
+{{- $type := $p.Type -}}
+{{- $rawTitle := "" -}}
+{{- $image := "" -}}
+{{- $credit := "" -}}
+{{- $license := "" -}}
+{{- $link := "" -}}
+{{- $source := "" -}}
+{{- $rawDesc := "" -}}
+{{- $kind := "图片" -}}
+{{- $defaultCategory := "自然" -}}
+{{- if eq $type "wallpaper" -}}
+  {{- with $p.Params.sources -}}
+    {{- with index . 0 -}}
+      {{- $rawTitle = .title | default "" -}}
+      {{- $image = .image | default "" -}}
+      {{- $credit = .credit | default "" -}}
+      {{- $license = .license | default "" -}}
+      {{- $link = .link | default "" -}}
+      {{- $source = .name | default "Wikimedia Commons" -}}
+      {{- $rawDesc = .description | default "" -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if eq $type "video" -}}
+  {{- $kind = "视频" -}}
+  {{- $defaultCategory = "影像" -}}
+  {{- with $p.Params.video -}}
+    {{- $rawTitle = .title | default "" -}}
+    {{- $image = .poster | default "" -}}
+    {{- $credit = .credit | default "" -}}
+    {{- $license = .license | default "" -}}
+    {{- $link = .page_url | default "" -}}
+    {{- $source = .name | default "Wikimedia Commons" -}}
+    {{- $rawDesc = .description | default "" -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $clean := $rawTitle | replaceRE "_" " " | replaceRE "\\.[A-Za-z0-9]{2,5}$" "" | replaceRE "^[0-9]{2,4}[ _-]+" "" | replaceRE "\\s+" " " | strings.TrimSpace -}}
+{{- $title := $p.Params.display_title | default $clean | default $p.Title -}}
+{{- $category := $p.Params.display_category -}}
+{{- if not $category -}}
+  {{- $lower := lower $title -}}
+  {{- if eq $type "video" -}}
+    {{- $category = "影像" -}}
+  {{- else if findRE "ibex|owl|duck|fish|pez|bird|animal|wildlife" $lower -}}
+    {{- $category = "动物" -}}
+  {{- else if findRE "flower|amaryllis|plant|garden|conservatory|blossom" $lower -}}
+    {{- $category = "植物" -}}
+  {{- else if findRE "barcelona|lamp|street|city|building|architecture" $lower -}}
+    {{- $category = "城市" -}}
+  {{- else if findRE "painting|stained|glass|art|museum|portrait" $lower -}}
+    {{- $category = "艺术" -}}
+  {{- else -}}
+    {{- $category = $defaultCategory -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $description := $p.Params.display_desc -}}
+{{- if not $description -}}
+  {{- if $rawDesc -}}
+    {{- $description = $rawDesc | plainify | replaceRE "\\s+" " " | strings.TrimSpace | truncate 220 -}}
+  {{- else -}}
+    {{- $description = $p.Description -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return (dict
+  "type" $type
+  "kind" $kind
+  "title" $title
+  "category" $category
+  "image" $image
+  "description" $description
+  "credit" $credit
+  "license" $license
+  "link" $link
+  "source" $source
+  "date" $p.Date
+  "permalink" $p.RelPermalink
+) -}}

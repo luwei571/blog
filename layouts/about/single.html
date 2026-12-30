@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="page-head container">
+  <p class="eyebrow">ABOUT / 关于</p>
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<p class="page-lead">{{ . }}</p>{{- end }}
+</section>
+<section class="container about-page">
+  <div class="about-card">
+    <div class="about-logo">
+      {{ partial "logo.html" . }}
+    </div>
+    <div class="prose">{{ .Content }}</div>
+  </div>
+</section>
+{{ end }}

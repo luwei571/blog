@@ -1,0 +1,28 @@
+{{- $current := .RelPermalink -}}
+{{- $type := .Type -}}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="片刻 PIANKE 首页">
+      {{ partial "logo.html" . }}
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="打开导航菜单">
+      <span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="nav-links" aria-label="主导航">
+      {{- range site.Menus.main -}}
+        {{- $url := .URL | relURL -}}
+        {{- $isActive := eq $url $current -}}
+        {{- if eq .Identifier "home" -}}
+          {{- if eq $current "/" -}}{{- $isActive = true -}}{{- end -}}
+        {{- else if eq .Identifier "images" -}}
+          {{- if or (eq $type "wallpaper") (hasPrefix $current "/images/") -}}{{- $isActive = true -}}{{- end -}}
+        {{- else if eq .Identifier "videos" -}}
+          {{- if or (eq $type "video") (hasPrefix $current "/videos/") -}}{{- $isActive = true -}}{{- end -}}
+        {{- else if eq .Identifier "daily" -}}
+          {{- if and (hasPrefix $current "/daily/") (ne $type "wallpaper") (ne $type "video") -}}{{- $isActive = true -}}{{- end -}}
+        {{- end -}}
+        <a class="nav-link{{ if $isActive }} is-active{{ end }}" href="{{ .URL }}"{{ if $isActive }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+  </div>
+</header>

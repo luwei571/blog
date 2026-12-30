@@ -1,0 +1,18 @@
+{{ define "main" }}
+<section class="page-head container">
+  <p class="eyebrow">{{ .Section | upper }}</p>
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<p class="page-lead">{{ . }}</p>{{- end }}
+</section>
+<section class="container archive-section">
+  <div class="media-grid">
+    {{- range .RegularPages -}}
+      {{- if or (eq .Type "wallpaper") (eq .Type "video") -}}
+        {{- partial "media/card.html" . -}}
+      {{- else -}}
+      <article class="media-card"><div class="media-card-body"><div class="media-card-meta"><span>{{ .Type }}</span><time>{{ .Date.Format "2006-01-02" }}</time></div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3></div></article>
+      {{- end -}}
+    {{- end -}}
+  </div>
+</section>
+{{ end }}

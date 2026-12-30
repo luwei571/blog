@@ -1,0 +1,20 @@
+{{ define "main" }}
+<section class="page-head container">
+  <p class="eyebrow">ARCHIVE / 归档</p>
+  <h1>旧博客归档</h1>
+  <p class="page-lead">站点已改版为图片与视频展示，早期文字文章保留在这里。</p>
+</section>
+<section class="container archive-section">
+  <div class="archive-list">
+    {{- range .Pages.ByDate.Reverse -}}
+    <article class="archive-item">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      <div>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{- with .Description }}<p>{{ . }}</p>{{- end }}
+      </div>
+    </article>
+    {{- end -}}
+  </div>
+</section>
+{{ end }}
