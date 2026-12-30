@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-30T00:04:07+08:00",
-  "date": "2026-12-29",
+  "updated_at": "2026-12-30T12:09:10+08:00",
+  "date": "2026-01-31",
   "video": {
     "name": "Wikimedia Commons Media of the Day",
-    "title": "Erawan Waterfall by Don Ramey Logan",
-    "file": "File:Erawan_Waterfall_by_Don_Ramey_Logan.webm",
-    "page_url": "https://commons.wikimedia.org/wiki/File:Erawan_Waterfall_by_Don_Ramey_Logan.webm",
-    "video_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/70/Erawan_Waterfall_by_Don_Ramey_Logan.webm/Erawan_Waterfall_by_Don_Ramey_Logan.webm.480p.vp9.webm",
-    "poster": "/daily/video/2026-12-29/poster-2026-12-29.jpg",
+    "title": "Aumento infinito a ácaro de escarabajo",
+    "file": "File:Aumento_infinito_a_ácaro_de_escarabajo.webm",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Aumento_infinito_a_%C3%A1caro_de_escarabajo.webm",
+    "video_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/76/Aumento_infinito_a_%C3%A1caro_de_escarabajo.webm/Aumento_infinito_a_%C3%A1caro_de_escarabajo.webm.480p.vp9.webm",
+    "poster": "/daily/video/2026-01-31/poster-2026-01-31.jpg",
     "mime": "video/webm",
-    "size_mb": 173.0,
-    "credit": "Don Ramey Logan",
+    "size_mb": 16.6,
+    "credit": "Brandon Antonio Segura Torres & Priscilla Vieto Bonilla",
     "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)",
-    "description": "Erawan Waterfall Erawan National Park"
+    "description": "The infinite zoom video into a beetle mite shows a visual sequence in which the image progressively and continuously approaches the subject, revealing increasingly fine levels of detail in the mite’s surface and anatomy. As the zoom advances, the general body shape first becomes visible, including its soft carapace and the short legs adapted to moving among the structures of the beetle host. With greater magnification, sensory setae, cuticular folds, and microscopic textures covering the tegume…"
   }
 }

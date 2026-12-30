@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T11:46:11+08:00",
-  "date": "2026-12-30",
+  "updated_at": "2026-12-30T12:09:10+08:00",
+  "date": "2026-01-31",
   "sources": {
     "apod": {
       "status": "skipped",
@@ -8,31 +8,35 @@
     },
     "earth": {
       "status": "skipped",
-      "message": "already exists"
+      "message": "没有新的未发布图片"
     },
     "hubble": {
       "status": "skipped",
-      "message": "already exists"
+      "message": "没有新的未发布图片"
     },
     "eso": {
       "status": "skipped",
-      "message": "already exists"
+      "message": "图片下载失败: unsupported image URL scheme: "
     },
-    "cma": {
-      "status": "skipped",
-      "message": "already exists"
+    "met": {
+      "status": "ok",
+      "message": "Description de la chapelle du chasteau de Versailles, et des ouvrages de sculptu -> /daily/wallpaper/2026-01-31/met-2026-01-31.jpg"
+    },
+    "smithsonian": {
+      "status": "ok",
+      "message": "Thoroughbred Horse -> /daily/wallpaper/2026-01-31/smithsonian-2026-01-31.jpg"
     },
     "commons_city": {
       "status": "ok",
-      "message": "Frankfurt vom Goetheturm 2026 -> /daily/wallpaper/2026-12-30/commons_city-2026-12-30.jpg"
+      "message": "2018 - May - Salzach River at night in Salzburg -> /daily/wallpaper/2026-01-31/commons_city-2026-01-31.jpg"
     },
     "commons_architecture": {
-      "status": "skipped",
-      "message": "already exists"
+      "status": "ok",
+      "message": "Centro histórico, Baku, Azerbaiyán, 2016-09-26, DD 221-223 HDR -> /daily/wallpaper/2026-01-31/commons_architecture-2026-01-31.jpg"
     },
-    "europeana": {
-      "status": "skipped",
-      "message": "already exists"
+    "openverse": {
+      "status": "ok",
+      "message": "plant -> /daily/wallpaper/2026-01-31/openverse-2026-01-31.jpg"
     }
   }
 }
