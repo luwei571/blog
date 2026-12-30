@@ -1,7 +1,8 @@
 {
   "images": {
     "earth": [
-      "earth:https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-three/"
+      "earth:https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-three/",
+      "earth:https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-two/"
     ],
     "hubble": [
       "hubble:https://esahubble.org/images/heic2615a/",
@@ -110,7 +111,8 @@
       "met:208144",
       "met:53750",
       "met:13395",
-      "met:339732"
+      "met:339732",
+      "met:340047"
     ],
     "commons_animal": [
       "commons:https://commons.wikimedia.org/wiki/File:Esponja_(Scalarispongia_scalaris),_%C4%8Airkewwa,_Malta,_Malta,_2021-08-24,_DD_31.jpg",
@@ -241,7 +243,9 @@
       "youtube:CBpxsRd5u3Y",
       "youtube:PhI1EBqEcmc",
       "youtube:HTJjdMPllkQ",
-      "youtube:0ZozwjqRTt4"
+      "youtube:0ZozwjqRTt4",
+      "youtube:aZEWgsQIHMI",
+      "youtube:esHTyXXkwJI"
     ]
   }
 }

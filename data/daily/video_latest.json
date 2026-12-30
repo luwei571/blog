@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-30T13:39:31+08:00",
-  "date": "2026-02-28",
+  "updated_at": "2026-12-31T02:35:00+08:00",
+  "date": "2026-12-31",
   "video": {
     "name": "Wikimedia Commons Media of the Day",
-    "title": "Baby Chick Hatching",
-    "file": "File:Baby_Chick_Hatching.webm",
-    "page_url": "https://commons.wikimedia.org/wiki/File:Baby_Chick_Hatching.webm",
-    "video_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/dd/Baby_Chick_Hatching.webm/Baby_Chick_Hatching.webm.480p.vp9.webm",
-    "poster": "/daily/video/2026-02-28/poster-2026-02-28.jpg",
+    "title": "2018-2019 New Year Fireworks in Sydney Australia from Milsons Point",
+    "file": "File:2018-2019_New_Year_Fireworks_in_Sydney_Australia_from_Milsons_Point.webm",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2018-2019_New_Year_Fireworks_in_Sydney_Australia_from_Milsons_Point.webm",
+    "video_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/07/2018-2019_New_Year_Fireworks_in_Sydney_Australia_from_Milsons_Point.webm/2018-2019_New_Year_Fireworks_in_Sydney_Australia_from_Milsons_Point.webm.480p.vp9.webm",
+    "poster": "/daily/video/2026-12-31/poster-2026-12-31.jpg",
     "mime": "video/webm",
-    "size_mb": 5.7,
-    "credit": "Two Drs Homestead",
+    "size_mb": 1206.5,
+    "credit": "Long Vũ",
     "license": "CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)",
-    "description": "A beautiful video captured of a baby chick being hatched shorts #farmlife #hatchery #chicken #birth Two Drs Homestead | www.TwoDrsHomestead.com | @TwoDrsHomestead | #twodrshomestead"
+    "description": "2018-2019 New Year Fireworks in Sydney Australia from Milsons Point."
   }
 }

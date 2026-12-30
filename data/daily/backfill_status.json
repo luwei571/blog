@@ -1,92 +1,92 @@
 {
-  "updated_at": "2026-12-30T13:39:32+08:00",
+  "updated_at": "2026-12-31T02:41:38+08:00",
   "end_date": "2026-03-01",
   "days": 28,
   "results": {
     "2026-02-01": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-01.md"
       },
       "images": {
-        "status": "ok",
-        "message": "1 image(s), 6 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
       },
       "video": {
+        "status": "skipped",
+        "message": "already exists: 2026-02-01.md"
+      },
+      "videos": {
         "status": "ok",
-        "message": "1 video (video/webm)"
+        "message": "1 video(s), 0 skipped, 0 error(s)"
+      }
+    },
+    "2026-02-02": {
+      "wallpaper": {
+        "status": "skipped",
+        "message": "already exists: 2026-02-02.md"
+      },
+      "images": {
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
+      },
+      "video": {
+        "status": "skipped",
+        "message": "already exists: 2026-02-02.md"
       },
       "videos": {
         "status": "skipped",
         "message": "0 videos, 1 skipped"
       }
     },
-    "2026-02-02": {
-      "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
-      },
-      "images": {
-        "status": "ok",
-        "message": "1 image(s), 6 skipped, 0 error(s)"
-      },
-      "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
-      },
-      "videos": {
-        "status": "ok",
-        "message": "1 video(s), 0 skipped, 0 error(s)"
-      }
-    },
     "2026-02-03": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-03.md"
       },
       "images": {
-        "status": "ok",
-        "message": "3 image(s), 4 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-03.md"
       },
       "videos": {
-        "status": "ok",
-        "message": "1 video(s), 0 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 videos, 1 skipped"
       }
     },
     "2026-02-04": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-04.md"
       },
       "images": {
-        "status": "ok",
-        "message": "3 image(s), 5 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 8 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-04.md"
       },
       "videos": {
-        "status": "ok",
-        "message": "1 video(s), 0 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 videos, 1 skipped"
       }
     },
     "2026-02-05": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-05.md"
       },
       "images": {
-        "status": "ok",
-        "message": "1 image(s), 5 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 6 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-05.md"
       },
       "videos": {
         "status": "skipped",
@@ -95,34 +95,34 @@
     },
     "2026-02-06": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-06.md"
       },
       "images": {
-        "status": "ok",
-        "message": "3 image(s), 4 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/quicktime)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-06.md"
       },
       "videos": {
-        "status": "ok",
-        "message": "2 video(s), 0 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 videos, 2 skipped"
       }
     },
     "2026-02-07": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-07.md"
       },
       "images": {
-        "status": "ok",
-        "message": "4 image(s), 5 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 9 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-07.md"
       },
       "videos": {
         "status": "skipped",
@@ -131,12 +131,12 @@
     },
     "2026-02-08": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-08.md"
       },
       "images": {
-        "status": "ok",
-        "message": "1 image(s), 6 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
       },
       "video": {
         "status": "skipped",
@@ -149,70 +149,70 @@
     },
     "2026-02-09": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-09.md"
       },
       "images": {
-        "status": "ok",
-        "message": "1 image(s), 6 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-09.md"
       },
       "videos": {
-        "status": "ok",
-        "message": "1 video(s), 0 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 videos, 1 skipped"
       }
     },
     "2026-02-10": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-10.md"
       },
       "images": {
-        "status": "ok",
-        "message": "3 image(s), 4 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
       },
       "video": {
         "status": "skipped",
         "message": "no video on this date (audio or missing)"
       },
       "videos": {
-        "status": "ok",
-        "message": "1 video(s), 0 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 videos, 1 skipped"
       }
     },
     "2026-02-11": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-11.md"
       },
       "images": {
-        "status": "ok",
-        "message": "3 image(s), 5 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 8 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-11.md"
       },
       "videos": {
-        "status": "ok",
-        "message": "1 video(s), 0 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 videos, 1 skipped"
       }
     },
     "2026-02-12": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-12.md"
       },
       "images": {
-        "status": "ok",
-        "message": "1 image(s), 5 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 6 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-12.md"
       },
       "videos": {
         "status": "skipped",
@@ -221,34 +221,34 @@
     },
     "2026-02-13": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-13.md"
       },
       "images": {
-        "status": "ok",
-        "message": "3 image(s), 4 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-13.md"
       },
       "videos": {
-        "status": "ok",
-        "message": "1 video(s), 1 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 videos, 2 skipped"
       }
     },
     "2026-02-14": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-14.md"
       },
       "images": {
-        "status": "ok",
-        "message": "3 image(s), 6 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 9 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-14.md"
       },
       "videos": {
         "status": "skipped",
@@ -257,12 +257,12 @@
     },
     "2026-02-15": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-15.md"
       },
       "images": {
-        "status": "ok",
-        "message": "1 image(s), 6 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
       },
       "video": {
         "status": "skipped",
@@ -275,16 +275,16 @@
     },
     "2026-02-16": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-16.md"
       },
       "images": {
-        "status": "ok",
-        "message": "1 image(s), 6 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-16.md"
       },
       "videos": {
         "status": "skipped",
@@ -293,34 +293,34 @@
     },
     "2026-02-17": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-17.md"
       },
       "images": {
-        "status": "ok",
-        "message": "3 image(s), 4 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
       },
       "video": {
         "status": "warning",
         "message": "video metadata unavailable"
       },
       "videos": {
-        "status": "ok",
-        "message": "1 video(s), 0 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 videos, 1 skipped"
       }
     },
     "2026-02-18": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-18.md"
       },
       "images": {
-        "status": "ok",
-        "message": "3 image(s), 5 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 8 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-18.md"
       },
       "videos": {
         "status": "skipped",
@@ -329,16 +329,16 @@
     },
     "2026-02-19": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-19.md"
       },
       "images": {
-        "status": "ok",
-        "message": "1 image(s), 5 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 6 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-19.md"
       },
       "videos": {
         "status": "skipped",
@@ -347,34 +347,34 @@
     },
     "2026-02-20": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-20.md"
       },
       "images": {
-        "status": "ok",
-        "message": "3 image(s), 4 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-20.md"
       },
       "videos": {
-        "status": "ok",
-        "message": "1 video(s), 1 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 videos, 2 skipped"
       }
     },
     "2026-02-21": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-21.md"
       },
       "images": {
-        "status": "ok",
-        "message": "4 image(s), 5 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 9 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-21.md"
       },
       "videos": {
         "status": "skipped",
@@ -383,16 +383,16 @@
     },
     "2026-02-22": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-22.md"
       },
       "images": {
-        "status": "ok",
-        "message": "1 image(s), 6 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-22.md"
       },
       "videos": {
         "status": "skipped",
@@ -401,52 +401,52 @@
     },
     "2026-02-23": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-23.md"
       },
       "images": {
-        "status": "ok",
-        "message": "2 image(s), 5 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-23.md"
       },
       "videos": {
-        "status": "ok",
-        "message": "1 video(s), 0 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 videos, 1 skipped"
       }
     },
     "2026-02-24": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-24.md"
       },
       "images": {
-        "status": "ok",
-        "message": "3 image(s), 4 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-24.md"
       },
       "videos": {
-        "status": "ok",
-        "message": "1 video(s), 0 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 videos, 1 skipped"
       }
     },
     "2026-02-25": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-25.md"
       },
       "images": {
-        "status": "ok",
-        "message": "3 image(s), 5 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 8 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-25.md"
       },
       "videos": {
         "status": "skipped",
@@ -455,16 +455,16 @@
     },
     "2026-02-26": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-26.md"
       },
       "images": {
         "status": "skipped",
         "message": "0 images, 6 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-26.md"
       },
       "videos": {
         "status": "skipped",
@@ -473,34 +473,34 @@
     },
     "2026-02-27": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-27.md"
       },
       "images": {
-        "status": "ok",
-        "message": "3 image(s), 4 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 7 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-27.md"
       },
       "videos": {
-        "status": "ok",
-        "message": "1 video(s), 1 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 videos, 2 skipped"
       }
     },
     "2026-02-28": {
       "wallpaper": {
-        "status": "ok",
-        "message": "1 sources, 1 images"
+        "status": "skipped",
+        "message": "already exists: 2026-02-28.md"
       },
       "images": {
-        "status": "ok",
-        "message": "5 image(s), 4 skipped, 0 error(s)"
+        "status": "skipped",
+        "message": "0 images, 9 skipped"
       },
       "video": {
-        "status": "ok",
-        "message": "1 video (video/webm)"
+        "status": "skipped",
+        "message": "already exists: 2026-02-28.md"
       },
       "videos": {
         "status": "skipped",

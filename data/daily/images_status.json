@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T23:38:52+08:00",
-  "date": "2026-12-30",
+  "updated_at": "2026-12-31T02:41:38+08:00",
+  "date": "2026-02-28",
   "sources": {
     "apod": {
       "status": "skipped",
@@ -8,17 +8,21 @@
     },
     "earth": {
       "status": "skipped",
-      "message": "already exists"
+      "message": "没有新的未发布图片"
     },
     "hubble": {
       "status": "skipped",
-      "message": "already exists"
+      "message": "没有新的未发布图片"
     },
     "eso": {
       "status": "skipped",
+      "message": "图片下载失败: unsupported image URL scheme: "
+    },
+    "met": {
+      "status": "skipped",
       "message": "already exists"
     },
-    "cma": {
+    "smithsonian": {
       "status": "skipped",
       "message": "already exists"
     },
@@ -30,7 +34,7 @@
       "status": "skipped",
       "message": "already exists"
     },
-    "europeana": {
+    "openverse": {
       "status": "skipped",
       "message": "already exists"
     }
