@@ -1,0 +1,23 @@
+---
+title: Openverse · 2026-02-14
+date: '2026-02-14T07:45:00+08:00'
+type: wallpaper
+categories:
+- 每日图片
+tags:
+- 图片
+- 自然
+description: 今日图片来自 Openverse。
+searchHidden: true
+sources:
+- name: Openverse
+  title: City Hall
+  image: /daily/wallpaper/2026-02-14/openverse-2026-02-14.jpg
+  credit: kevin dooley
+  license: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+  link: https://www.flickr.com/photos/12836528@N00/1042898105
+  description: City Hall
+display_title: City Hall
+display_category: 自然
+display_desc: City Hall
+---
