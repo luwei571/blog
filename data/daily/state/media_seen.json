@@ -4,10 +4,12 @@
       "earth:https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-three/"
     ],
     "hubble": [
-      "hubble:https://esahubble.org/images/heic2615a/"
+      "hubble:https://esahubble.org/images/heic2615a/",
+      "hubble:https://esahubble.org/images/potm2609/"
     ],
     "eso": [
-      "eso:https://www.eso.org/public/images/potw2652a/"
+      "eso:https://www.eso.org/public/images/potw2652a/",
+      "eso:https://www.eso.org/public/images/potw2649a/"
     ],
     "cma": [
       "cma:130360"
@@ -17,11 +19,18 @@
     ],
     "commons_architecture": [
       "commons:https://commons.wikimedia.org/wiki/File:Luxembourg_City_Hall_(54540726309).jpg"
+    ],
+    "commons_plant": [
+      "commons:https://commons.wikimedia.org/wiki/File:Dipsacus_seedling.jpg"
     ]
   },
   "videos": {
     "nasa_video": [
-      "nasa:art002m1200962241_Goodnight-Earth"
+      "nasa:art002m1200962241_Goodnight-Earth",
+      "nasa:Antarctica Eden ISS"
+    ],
+    "archive_video": [
+      "archive:mavlid"
     ]
   }
 }
