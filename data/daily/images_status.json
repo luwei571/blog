@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T21:39:40+08:00",
-  "date": "2026-02-28",
+  "updated_at": "2026-12-31T21:46:03+08:00",
+  "date": "2026-12-31",
   "sources": {
     "apod": {
       "status": "skipped",
@@ -8,7 +8,7 @@
     },
     "earth": {
       "status": "skipped",
-      "message": "没有新的未发布图片"
+      "message": "already exists"
     },
     "hubble": {
       "status": "skipped",
@@ -22,21 +22,9 @@
       "status": "skipped",
       "message": "already exists"
     },
-    "smithsonian": {
+    "commons_animal": {
       "status": "skipped",
-      "message": "already exists"
-    },
-    "commons_city": {
-      "status": "skipped",
-      "message": "already exists"
-    },
-    "commons_architecture": {
-      "status": "skipped",
-      "message": "already exists"
-    },
-    "openverse": {
-      "status": "skipped",
-      "message": "already exists"
+      "message": "没有新的未发布图片"
     }
   }
 }
