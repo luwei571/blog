@@ -2,7 +2,6 @@
 {{- $wallpapers := (where site.RegularPages "Type" "wallpaper").ByDate.Reverse -}}
 {{- $videos := (where site.RegularPages "Type" "video").ByDate.Reverse -}}
 {{- $hero := index $wallpapers 0 -}}
-{{- range first 1 (where $wallpapers "Params.featured" true) -}}{{- $hero = . -}}{{- end -}}
 {{- $heroMeta := partial "media/meta.html" $hero -}}
 {{- $latestImage := index $wallpapers 0 -}}
 {{- $latestVideo := index $videos 0 -}}
