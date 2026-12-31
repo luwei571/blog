@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-31T21:45:39+08:00",
-  "date": "2026-12-31",
+  "updated_at": "2027-01-01T05:10:01+08:00",
+  "date": "2027-01-01",
   "modules": {
     "wallpaper": {
-      "status": "skipped",
-      "message": "already exists: 2026-12-31.md"
+      "status": "ok",
+      "message": "2 sources, 1 images"
     },
     "today": {
       "status": "ok",
@@ -19,16 +19,16 @@
       "message": "weather, fx, 2 crypto"
     },
     "video": {
-      "status": "skipped",
-      "message": "already exists: 2026-12-31.md"
+      "status": "ok",
+      "message": "1 video (video/webm)"
     },
     "images": {
-      "status": "skipped",
-      "message": "0 images, 6 skipped"
+      "status": "ok",
+      "message": "3 image(s), 4 skipped, 0 error(s)"
     },
     "videos": {
-      "status": "skipped",
-      "message": "0 videos, 1 skipped"
+      "status": "ok",
+      "message": "2 video(s), 0 skipped, 0 error(s)"
     }
   }
 }

@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-31T02:35:00+08:00",
-  "date": "2026-12-31",
+  "updated_at": "2027-01-01T05:25:33+08:00",
+  "date": "2026-03-30",
   "video": {
     "name": "Wikimedia Commons Media of the Day",
-    "title": "2018-2019 New Year Fireworks in Sydney Australia from Milsons Point",
-    "file": "File:2018-2019_New_Year_Fireworks_in_Sydney_Australia_from_Milsons_Point.webm",
-    "page_url": "https://commons.wikimedia.org/wiki/File:2018-2019_New_Year_Fireworks_in_Sydney_Australia_from_Milsons_Point.webm",
-    "video_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/07/2018-2019_New_Year_Fireworks_in_Sydney_Australia_from_Milsons_Point.webm/2018-2019_New_Year_Fireworks_in_Sydney_Australia_from_Milsons_Point.webm.480p.vp9.webm",
-    "poster": "/daily/video/2026-12-31/poster-2026-12-31.jpg",
+    "title": "Zoom into a Blue Morpho Butterfly Wing",
+    "file": "File:Zoom_into_a_Blue_Morpho_Butterfly_Wing.webm",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Zoom_into_a_Blue_Morpho_Butterfly_Wing.webm",
+    "video_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b5/Zoom_into_a_Blue_Morpho_Butterfly_Wing.webm/Zoom_into_a_Blue_Morpho_Butterfly_Wing.webm.480p.vp9.webm",
+    "poster": "/daily/video/2026-03-30/poster-2026-03-30.jpg",
     "mime": "video/webm",
-    "size_mb": 1206.5,
-    "credit": "Long Vũ",
+    "size_mb": 20.2,
+    "credit": "The Lawrence Hall of Science",
     "license": "CC BY 3.0 (https://creativecommons.org/licenses/by/3.0)",
-    "description": "2018-2019 New Year Fireworks in Sydney Australia from Milsons Point."
+    "description": "The Blue Morpho Butterfly wing is a nanotechnology marvel! Let's zoom into the wing where we'll see color producing nano-sized structures!"
   }
 }
