@@ -512,26 +512,40 @@ def fetch_commons_category(date_obj: datetime, date_str: str, source: ImageSourc
     headers = {"User-Agent": "blog.sceau.de-daily/1.0 (https://blog.sceau.de/)"}
 
     def query_pages(cat: str) -> list[dict]:
-        params = {
-            "action": "query",
-            "format": "json",
-            "generator": "categorymembers",
-            "gcmtitle": cat,
-            "gcmtype": "file",
-            "gcmsort": "timestamp",
-            "gcmdir": "desc",
-            "gcmlimit": "30",
-            "prop": "imageinfo",
-            "iiprop": "url|mime|extmetadata",
-            "iiurlwidth": "1600",
-        }
-        data = get_json(
-            "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params),
-            headers=headers,
-            timeout=30,
-            retries=2,
-        )
-        return list(((data.get("query") if isinstance(data, dict) else {}) or {}).get("pages", {}).values())
+        collected: list[dict] = []
+        continuation = ""
+        # Pull several pages so historical backfill has fresh candidates
+        # instead of exhausting the newest 30 files after a few dates.
+        for _ in range(3):
+            params = {
+                "action": "query",
+                "format": "json",
+                "generator": "categorymembers",
+                "gcmtitle": cat,
+                "gcmtype": "file",
+                "gcmsort": "timestamp",
+                "gcmdir": "desc",
+                "gcmlimit": "50",
+                "prop": "imageinfo",
+                "iiprop": "url|mime|extmetadata",
+                "iiurlwidth": "1600",
+            }
+            if continuation:
+                params["gcmcontinue"] = continuation
+            data = get_json(
+                "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params),
+                headers=headers,
+                timeout=30,
+                retries=2,
+            )
+            if not isinstance(data, dict):
+                break
+            pages = list(((data.get("query") or {}).get("pages") or {}).values())
+            collected.extend(pages)
+            continuation = str((data.get("continue") or {}).get("gcmcontinue") or "")
+            if not continuation or not pages:
+                break
+        return collected
 
     pages = query_pages(category)
     if not pages:
