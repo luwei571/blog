@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T05:25:38+08:00",
-  "date": "2026-03-31",
+  "updated_at": "2027-01-01T12:55:15+08:00",
+  "date": "2027-01-01",
   "sources": {
     "apod": {
       "status": "skipped",
@@ -19,16 +19,16 @@
       "message": "图片下载失败: unsupported image URL scheme: "
     },
     "aic": {
-      "status": "ok",
-      "message": "Landscape with Trees, Pond and Sheep -> /daily/wallpaper/2026-03-31/aic-2026-03-31.jpg"
-    },
-    "smithsonian": {
-      "status": "ok",
-      "message": "Summer View, Hudson Valley, New York -> /daily/wallpaper/2026-03-31/smithsonian-2026-03-31.jpg"
+      "status": "skipped",
+      "message": "already exists"
     },
     "commons_plant": {
-      "status": "ok",
-      "message": "HerzbergAmHarz asv2022-06 img05 -> /daily/wallpaper/2026-03-31/commons_plant-2026-03-31.jpg"
+      "status": "skipped",
+      "message": "already exists"
+    },
+    "loc": {
+      "status": "skipped",
+      "message": "already exists"
     }
   }
 }

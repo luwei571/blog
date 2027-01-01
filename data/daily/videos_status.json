@@ -1,10 +1,14 @@
 {
-  "updated_at": "2027-01-01T05:25:42+08:00",
-  "date": "2026-03-31",
+  "updated_at": "2027-01-01T12:55:15+08:00",
+  "date": "2027-01-01",
   "sources": {
+    "nasa_video": {
+      "status": "skipped",
+      "message": "already exists"
+    },
     "archive_video": {
-      "status": "ok",
-      "message": "Patentes Siniestras -> https://archive.org/details/patentes-siniestras"
+      "status": "skipped",
+      "message": "already exists"
     }
   }
 }
