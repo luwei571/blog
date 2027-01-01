@@ -1,11 +1,7 @@
 {
-  "updated_at": "2027-01-01T22:20:50+08:00",
-  "date": "2027-01-01",
+  "updated_at": "2027-01-02T05:37:21+08:00",
+  "date": "2026-03-31",
   "sources": {
-    "nasa_video": {
-      "status": "skipped",
-      "message": "already exists"
-    },
     "archive_video": {
       "status": "skipped",
       "message": "already exists"

@@ -1,8 +1,8 @@
 {
-  "updated_at": "2027-01-01T05:25:45+08:00",
+  "updated_at": "2027-01-02T05:37:21+08:00",
   "target_year": 2026,
   "max_attempts": 2,
-  "last_attempt_at": "2027-01-01T05:11:24+08:00",
+  "last_attempt_at": "2027-01-02T05:34:02+08:00",
   "last_month": "2026-03",
   "months": {
     "2026-01": {
@@ -28,9 +28,9 @@
       ]
     },
     "2026-03": {
-      "status": "pending",
-      "attempts": 1,
-      "last_attempt_at": "2027-01-01T05:11:24+08:00",
+      "status": "done_with_gaps",
+      "attempts": 2,
+      "last_attempt_at": "2027-01-02T05:34:02+08:00",
       "missing_wallpaper": [],
       "missing_video": [
         "2026-03-08",
@@ -950,7 +950,7 @@
       ]
     }
   },
-  "total_static_bytes": 194482884,
+  "total_static_bytes": 196250360,
   "completed": false,
   "last_result": {
     "month": "2026-03",
@@ -958,9 +958,9 @@
     "days": 31,
     "returncode": 0,
     "error": null,
-    "new_files": 136,
-    "compressed_files": 16,
-    "compressed_bytes_saved": 8471363,
+    "new_files": 2,
+    "compressed_files": 0,
+    "compressed_bytes_saved": 0,
     "missing_wallpaper": [],
     "missing_video": [
       "2026-03-08",
@@ -978,6 +978,6 @@
       "2026-03-15",
       "2026-03-21"
     ],
-    "status": "pending"
+    "status": "done_with_gaps"
   }
 }

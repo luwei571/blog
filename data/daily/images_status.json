@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T22:20:50+08:00",
-  "date": "2027-01-01",
+  "updated_at": "2027-01-02T05:37:21+08:00",
+  "date": "2026-03-31",
   "sources": {
     "apod": {
       "status": "skipped",
@@ -22,11 +22,11 @@
       "status": "skipped",
       "message": "already exists"
     },
-    "commons_plant": {
+    "smithsonian": {
       "status": "skipped",
       "message": "already exists"
     },
-    "loc": {
+    "commons_plant": {
       "status": "skipped",
       "message": "already exists"
     }
