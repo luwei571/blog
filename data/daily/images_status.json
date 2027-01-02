@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-02T05:37:21+08:00",
-  "date": "2026-03-31",
+  "updated_at": "2027-01-02T12:27:51+08:00",
+  "date": "2027-01-02",
   "sources": {
     "apod": {
       "status": "skipped",
@@ -18,7 +18,7 @@
       "status": "skipped",
       "message": "图片下载失败: unsupported image URL scheme: "
     },
-    "aic": {
+    "met": {
       "status": "skipped",
       "message": "already exists"
     },
@@ -26,7 +26,15 @@
       "status": "skipped",
       "message": "already exists"
     },
-    "commons_plant": {
+    "commons_city": {
+      "status": "skipped",
+      "message": "already exists"
+    },
+    "commons_architecture": {
+      "status": "skipped",
+      "message": "没有新的未发布图片"
+    },
+    "openverse": {
       "status": "skipped",
       "message": "already exists"
     }
